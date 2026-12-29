@@ -1,0 +1,2 @@
+import type { ProductTierId } from './story-input';
+export const customerTierBenefits: Record<ProductTierId, string[]> = {standard_single:['1 cuốn sách in đơn ngữ: tiếng Việt hoặc tiếng Anh','Khổ vuông 20×20 cm, kèm bản đọc số'],bilingual_digital:['1 cuốn sách in chính','Hai bản đọc số tiếng Việt và tiếng Anh'],bilingual_combo_2books:['2 cuốn sách in: một tiếng Việt, một tiếng Anh','Kèm hai bản đọc số để cả nhà cùng đọc']};

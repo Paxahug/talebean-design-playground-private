@@ -1,0 +1,15 @@
+.block1 { margin-top: 48px; border-top: 1px solid var(--line, #ded2c6); background: #f7efe3; color: var(--ink, #3c303b); padding: 28px 20px 36px; }
+.block2 { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; align-items: start; font-size: 13.5px; line-height: 1.6; }
+.block3 { display: grid; gap: 6px; }
+.block4 { font-family: var(--serif); font-size: 16px; color: var(--plum, #644356); }
+.block5 { color: var(--muted, #685d65); }
+.block6 { color: var(--muted, #685d65); }
+.block7 { display: grid; gap: 6px; }
+.block8 { font-size: 14px; }
+.block9 { color: var(--plum, #644356); font-weight: 600; }
+.block10 { color: var(--plum, #644356); font-weight: 600; }
+.block11 { display: grid; gap: 6px; }
+.block12 { font-size: 14px; }
+.block13 { color: var(--plum, #644356); font-weight: 600; }
+.block14 { color: var(--plum, #644356); font-weight: 600; }
+.block15 { color: var(--muted, #685d65); }

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0.0",
+  "selectedBranch": "Paxahug/tb-wave-116-commercial-exp",
+  "selectedCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+  "exportedAt": "2026-12-29T12:06:46.809Z",
+  "runtimeTarget": "React 19 + Vite 6 + TypeScript 5.9 + Tailwind CSS 4",
+  "aiStudioRuntimeStatus": "PENDING_PO_AISTUDIO_IMPORT_TEST",
+  "baselinesCompared": {
+    "wave107Consolidation": {
+      "branch": "Paxahug/tb-wave-107-consolidation",
+      "commitSha": "024653c3f522749717ec142b4c51f8515844821d"
+    },
+    "main": {
+      "branch": "main",
+      "commitSha": "ae28ad1f903eebe203bed2c8ec404cecf5b508af"
+    }
+  },
+  "deltaSummaryVsBaseline": [
+    "Includes HybridHome V7.1/V7.3 hero, world configurator, adventure shelf, sample reader, and style explorer.",
+    "Includes Commercial116 zero-AI deterministic cover preview, 3-page spread flip, 6 optional Gift fields, simulated 199k/499k/+300k package comparison, and Trust Center.",
+    "Includes /about Brand Story & Trust Center page.",
+    "Adds isolated /animation-playground with 9 CSS-first motion primitives and prefers-reduced-motion/mobile safeguards.",
+    "Decouples completely from Next.js server routes, PostgreSQL, auth, payment, and paid AI APIs."
+  ]
+}

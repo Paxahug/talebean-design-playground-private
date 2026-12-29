@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "vi-VN",
+  "editableScope": "marketing-copy-only",
+  "lastExportedFromCommit": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+  "entries": {
+    "home.hero.kicker": "TỪ TÊN CON, MỞ RA ĐIỀU KỲ DIỆU",
+    "home.hero.title": "Tặng con một thế giới mà chỉ riêng con mới có.",
+    "home.hero.titleLine1": "Tặng con một",
+    "home.hero.titleLine2": "thế giới mà chỉ",
+    "home.hero.titleAccent": "riêng con mới có.",
+    "home.hero.subtitle": "Một câu chuyện tiếng Việt mang tên con. Một thế giới để con khám phá, một món quà để cả nhà giữ mãi.",
+    "home.hero.cta": "Tạo truyện cho bé ↗",
+    "home.hero.secondaryCta": "Lật xem sách mẫu ↓",
+    "home.hero.trustNote": "Bạn duyệt nhân vật và câu chuyện trước khi in.",
+
+    "home.worlds.kicker": "02 / CÁNH CỬA ĐẦU TIÊN",
+    "home.worlds.title": "Chọn thế giới phiêu lưu của con.",
+    "home.worlds.subtitle": "Một tên gọi thân thương, một miền tưởng tượng dành cho bé.",
+    "home.worlds.nameLabel": "Tên bé thường gọi",
+    "home.worlds.namePlaceholder": "Ví dụ: Minh Khôi",
+    "home.worlds.ctaPrefix": "Tạo cuốn sách này cho",
+    "home.worlds.honestyNote": "Bìa minh họa định hướng — tranh riêng theo bé được vẽ sau khi duyệt bản thảo.",
+
+    "home.shelf.kicker": "03 / TỦ SÁCH PHIÊU LƯU",
+    "home.shelf.title": "Bốn thế giới. Muôn điều con có thể trở thành.",
+    "home.shelf.subtitle": "Khám phá những cuộc phiêu lưu của Tina và chọn một thế giới mà con bạn sẽ yêu thích.",
+
+    "home.samples.kicker": "04 / LẬT XEM SÁCH MẪU",
+    "home.samples.heading": "Lật mở từng trang truyện mẫu 20 × 20 cm",
+    "home.samples.subtitle": "Xem bố cục trang đôi, phông chữ tiếng Việt và nhịp kể chuyện dành cho bé trước khi bắt đầu.",
+
+    "home.styles.kicker": "05 / PHONG CÁCH MINH HỌA",
+    "home.styles.heading": "Chọn nét vẽ hợp với câu chuyện của bé",
+    "home.styles.subtitle": "Các phong cách minh họa mẫu giúp phụ huynh hình dung sắc màu và không khí của cuốn sách.",
+
+    "home.trust.heading": "Minh bạch & Quyền riêng tư gia đình",
+    "home.trust.description": "Bạn duyệt nhân vật và toàn bộ nội dung chữ trước khi minh họa thành phẩm. Không cần tải ảnh thật để xem mẫu bìa và trang truyện.",
+
+    "home.packages.heading": "So sánh gói sách (Mô phỏng hiển thị)",
+    "home.packages.subtitle": "Thông tin gói sách chỉ phục vụ trình diễn giao diện thiết kế, tách biệt hoàn toàn với hệ thống thanh toán thật.",
+
+    "home.faq.heading": "Câu hỏi thường gặp",
+    "home.faq.items": [
+      {
+        "id": "faq-sample-vs-final",
+        "question": "Tranh mẫu có giống chính xác con tôi không?",
+        "answer": "Không. Tranh mẫu định hướng tách biệt với tranh AI thành phẩm cá nhân hóa được tạo sau khi phụ huynh duyệt bản thảo."
+      },
+      {
+        "id": "faq-preview-no-photo",
+        "question": "Có cần tải ảnh thật của bé để xem thử không?",
+        "answer": "Không cần ảnh thật để xem bìa mẫu và lật trang mẫu trong phiên trải nghiệm."
+      },
+      {
+        "id": "faq-review-before-print",
+        "question": "Phụ huynh có được duyệt nội dung trước khi in không?",
+        "answer": "Có. Phụ huynh luôn đọc, chỉnh sửa và duyệt trọn phần chữ trước khi bước vào minh họa thành phẩm và duyệt bản in."
+      },
+      {
+        "id": "faq-gift-fields",
+        "question": "Tôi có thể thêm lời đề tặng riêng của gia đình không?",
+        "answer": "Có. Bạn có thể điền tối đa 6 trường đề tặng tùy chọn như người tặng, mối quan hệ, dịp tặng, ngày tặng, lời đề tặng và chữ ký."
+      }
+    ],
+
+    "create.heading": "Mở thử cuốn sách mang tên con",
+    "create.subtitle": "Nhập tên, chọn độ tuổi, thế giới, phong cách rồi lật ba trang mẫu. Không cần ảnh thật, không gọi AI trả phí.",
+    "create.ageLabel": "Độ tuổi của bé",
+    "create.worldLabel": "Thế giới phiêu lưu",
+    "create.styleLabel": "Phong cách minh họa mẫu",
+    "create.saveDraftCta": "Giữ nháp xem mẫu",
+
+    "gift.heading": "Lời tặng của riêng gia đình (tất cả đều tùy chọn)",
+    "gift.dedication": "Chúc con luôn giữ trái tim ấm áp, đôi mắt tò mò và niềm vui khám phá thế giới mỗi ngày.",
+    "gift.defaultGiver": "Ba Mẹ",
+    "gift.defaultRelation": "Ba Mẹ của bé",
+    "gift.defaultOccasion": "Sinh nhật lần thứ 5",
+    "gift.defaultSignature": "Thương con thật nhiều — Gia đình nhỏ",
+
+    "about.kicker": "VỀ TALEBEAN",
+    "about.title": "Một câu chuyện để cả nhà cùng gìn giữ",
+    "about.story": "TaleBean là dự án sách tranh cá nhân hóa tiếng Việt giúp mỗi gia đình lưu giữ tuổi thơ qua tên gọi thân quen, thế giới tưởng tượng ấm áp và lời đề tặng dành riêng cho bé.",
+    "about.processHeading": "Cách TaleBean tạo nên một cuốn sách",
+    "about.editorialHeading": "Tiêu chuẩn biên tập & minh họa",
+    "about.aiTransparencyHeading": "Con người giám sát & Minh bạch AI",
+    "about.privacyHeading": "Cam kết quyền riêng tư gia đình",
+
+    "animationPlayground.title": "TaleBean Animation Playground",
+    "animationPlayground.subtitle": "Không gian thử nghiệm độc lập 9 hiệu ứng chuyển động nhẹ nhàng cho sách tranh, tôn trọng prefers-reduced-motion và tối ưu di động."
+  }
+}

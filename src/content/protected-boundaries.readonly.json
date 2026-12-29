@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0.0",
+  "editable": false,
+  "lockReason": "PROTECTED_BUSINESS_LEGAL_SECURITY_BOUNDARY",
+  "warning": "DO NOT EDIT IN GOOGLE AI STUDIO. Changes to this file are automatically classified as BUSINESS_LOGIC_CHANGE / REQUIRES_MANUAL_REVIEW by playground-roundtrip.mjs.",
+  "simulatedDisplayPackages": [
+    {
+      "id": "pdf-199",
+      "name": "Gói Ebook PDF (Mô phỏng hiển thị)",
+      "displayPriceVnd": "199.000đ",
+      "mode": "SIMULATED_DISPLAY_ONLY",
+      "paymentEnabled": false,
+      "summary": "Bản đọc số PDF 20×20 cm — chỉ hiển thị mô phỏng trong Design Playground."
+    },
+    {
+      "id": "hardcover-499",
+      "name": "Gói Sách In Bìa Cứng + PDF (Mô phỏng hiển thị)",
+      "displayPriceVnd": "499.000đ",
+      "mode": "SIMULATED_DISPLAY_ONLY",
+      "paymentEnabled": false,
+      "summary": "Sách in bìa cứng 20×20 cm kèm PDF — chỉ hiển thị mô phỏng, chưa mở thu tiền thật."
+    },
+    {
+      "id": "extra-copy-300",
+      "name": "Bản in thêm cùng nội dung (Mô phỏng hiển thị)",
+      "displayPriceVnd": "+300.000đ",
+      "mode": "SIMULATED_DISPLAY_ONLY",
+      "paymentEnabled": false,
+      "summary": "Tùy chọn bản in tặng ông bà/người thân — chỉ mô phỏng giao diện."
+    }
+  ],
+  "legalAndPrivacy": {
+    "businessEntity": "Hộ Kinh Doanh Batina (TP. Hồ Chí Minh)",
+    "commercialPrintStatus": "PRINT_APPROVAL_PENDING",
+    "privacyPolicyNote": "Không cần ảnh thật để xem mẫu. Nháp ẩn danh 24h là đề xuất PP-05 chờ PO xác nhận; nháp tài khoản 30 ngày, dữ liệu gốc 90 ngày, PDF 365 ngày.",
+    "zeroPaidApiMode": true,
+    "productionAuthorization": "DISABLED_IN_PLAYGROUND"
+  },
+  "modelAndSecurity": {
+    "paidApiBudget": 0,
+    "imageGenerationBudget": 0,
+    "externalApiCallsAllowed": false,
+    "customerPiiAllowed": false
+  }
+}

@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+/* Playground-specific spacing & responsive guardrails */
+.tb-playground-root {
+  min-height: 100vh;
+  overflow-x: clip;
+}

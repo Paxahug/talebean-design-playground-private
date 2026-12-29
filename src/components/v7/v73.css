@@ -1,0 +1,32 @@
+/* V7.3 uses the approved V7.2 tokens and desktop hero. */
+.v71-styles img,.v71-dialog .v71-styles img{aspect-ratio:1;object-fit:contain;object-position:center;height:auto;background:var(--cream)}
+.v71-scenes img{aspect-ratio:1;height:auto;object-fit:contain}
+.v71-scenes figure{min-width:0}
+.v71-modes img{aspect-ratio:4/3;object-fit:contain;background:var(--cream)}
+.v73-concept-note{font-size:.875rem;border-left:3px solid var(--gold);padding:12px 18px;background:#fffdf8}
+.v73-gallery-action{border-top:1px solid #ded8ca;padding-top:20px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.v71-cover img{object-fit:contain;background:var(--navy)}
+.v71-cover h3{font-size:clamp(1rem,2vw,1.6rem)}
+.v71-styles article{min-width:0}
+.v73-preview-pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:20px 0}
+.v73-preview-pages article{padding:20px;background:var(--cream);border:1px solid #ded8ca;border-radius:8px;min-width:0}
+.v73-preview-pages h4{margin:0 0 12px;font-family:var(--serif);font-size:1.125rem}
+.v73-bound-checkout>label{display:flex;align-items:flex-start;gap:12px;margin:20px 0;line-height:1.7}
+.v73-bound-checkout>label input{flex:0 0 24px;width:24px;height:24px;min-width:24px;min-height:24px;padding:0;margin-top:4px;accent-color:var(--navy)}
+.v73-bound-checkout>button{margin-block:16px;max-width:100%;white-space:normal}
+.v73-bound-checkout[aria-busy=true]{cursor:progress}
+@media(min-width:601px) and (max-width:1000px){.v73-product-line-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.v7 button:disabled,.v71-dialog button:disabled{cursor:not-allowed;opacity:.65}
+@media(max-width:767px){
+ .v71-hero picture img{aspect-ratio:3/4;object-fit:contain;object-position:center;width:100%;height:auto}
+ .v71-hero picture::before{height:10%}
+ .v71-hero-copy{padding-bottom:20px}
+ .v71-scenes{grid-template-columns:1fr;gap:20px}
+ .v71-scenes figure{max-width:430px;margin:0 auto;width:100%}
+ .v71-scenes figcaption{font-size:1rem}
+ .v71-modes{grid-template-columns:1fr}
+ .v71-modes h3{font-size:1.25rem}.v71-modes p{font-size:1rem}
+ .v71-dialog{max-height:92dvh;scrollbar-gutter:stable}
+ .v73-gallery-action .v7-button{width:100%}
+ .v73-preview-pages{grid-template-columns:1fr;gap:16px}
+}

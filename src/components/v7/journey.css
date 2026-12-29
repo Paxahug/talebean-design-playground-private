@@ -1,0 +1,23 @@
+/* Shared reading and operating surfaces: keep business components intact. */
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--cream);color:var(--navy)}
+h1,h2,h3{font-family:var(--serif);text-wrap:balance}p{text-wrap:pretty}
+main:not(.v7){--muted:#5c5a70;--white:#fffdf8;--line:#ded8ca;--plum:#29245c;--plum-dark:#171b46;--error:#9a2941;font-size:1rem;line-height:1.65}
+main.shell{padding-block:36px 64px}main:not(.v7) h1{font:600 clamp(1.8rem,3vw,2.6rem)/1.25 var(--serif);color:var(--navy);margin-bottom:20px}
+main:not(.v7) h2{line-height:1.35}main:not(.v7) .card{border-radius:16px;border-color:#ded8ca;box-shadow:0 12px 30px -24px #171b4644;background:#fffdf8}
+main:not(.v7) .checkout{max-width:760px;margin:0 auto;padding:clamp(22px,4vw,44px)}
+main:not(.v7) input,main:not(.v7) select,main:not(.v7) textarea{background:#fffaf2;border-color:#c7c0b5;color:#171b46;font-size:1rem;line-height:1.5}
+main:not(.v7) :is(button,a.primary,a.secondary){min-height:44px;min-width:44px}
+main:not(.v7) button{min-height:44px!important;min-width:44px!important}
+main:not(.v7) a:not(.v7-brand){display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+main:not(.v7) button.primary{background:var(--gold)!important;border-color:#ddba68!important;color:#171b46!important}
+main:not(.v7) .primary{background:var(--gold);border-color:#ddba68;color:#171b46}
+main:not(.v7) .secondary{background:#fffdf8;border-color:#aaa5b3;color:#171b46}
+main:not(.v7) :is(input,textarea,select):focus-visible{border-color:#29245c;outline:3px solid #0b796f;outline-offset:3px}
+main:not(.v7) :is(button,a):focus-visible{outline:3px solid #0b796f;outline-offset:4px}
+main:not(.v7) [role=alert]{border-left:3px solid #9a2941;padding:10px 14px;background:#fff2f1;border-radius:4px}
+main:not(.v7) .hint{font-size:.875rem;line-height:1.65;color:#5c5a70}
+main:not(.v7) .text-button{color:#29245c;text-underline-offset:4px}
+main:not(.v7) form{gap:18px}main:not(.v7) .account-actions{gap:12px;flex-wrap:wrap}
+.v71-styles article p{font-size:1rem;line-height:1.7;max-width:55ch;min-height:5em}.v71-styles article{display:flex;flex-direction:column}.v71-styles article button{margin-top:auto}
+.v7 h2{max-width:26ch}.v7 p{max-width:72ch}.v7-final h2,.v7-final p{margin-inline:auto}
+@media(max-width:600px){main.shell{width:calc(100% - 32px);padding-block:24px 48px}main:not(.v7) .checkout{padding:22px 18px}.v7 small{font-size:.8rem}.v71-hero small{line-height:1.7}.v71-dialog .v71-styles article p{min-height:0}.v7-section{padding-block:56px}}

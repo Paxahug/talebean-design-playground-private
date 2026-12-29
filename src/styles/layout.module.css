@@ -1,0 +1,39 @@
+.body { min-height: 100vh; display: flex; flex-direction: column; --paper: #e5f5ff; --white: #f7fcff; --ink: #071d3a; --muted: #355873; --line: #b6d3e4; --plum: #245578; --plum-dark: #071d3a; --accent: #ffd037; background: linear-gradient(150deg, #caeafb, #effaff 52%, #d4edfc); color: var(--ink); font-family: 'Quicksand', system-ui, sans-serif; }
+.content { flex: 1; }
+.body { --tb-paper: #FFF9F0; --tb-cream: #F7EFE2; --tb-surface: #FFFFFF; --tb-ink: #171B46; --tb-ink-muted: #4E536E; --tb-emerald: #1B5E4A; --tb-amber: #FFD16A; --tb-line: #E8DFD1; --paper: #FFF9F0; --ink: #171B46; background: #FFF9F0; color: #171B46; font-family: system-ui, -apple-system, sans-serif; }
+.body > footer { margin-top: 0; border-top: 0; background: #0b275c; color: #e5f5ff; }
+.body > footer :is(strong, span, a) { color: #e5f5ff; }
+@font-face { font-family: 'Quicksand'; src: url('/sky/Quicksand-Medium.ttf') format('truetype'); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: 'Quicksand'; src: url('/sky/Quicksand-SemiBold.ttf') format('truetype'); font-weight: 600 800; font-display: swap; }
+.body :global(h1), .body :global(h2), .body :global(h3) { font-family: 'Lora Variable', Georgia, serif; line-height: 1.35; }
+.body :global(main) { min-width: 0; }
+.body :global(main *) { min-width: 0; }
+.body :global(.sky-optional-summary) { cursor: pointer; padding-block: 14px; min-height: 48px; color: #245578; font-weight: 700; }
+.body :global(details[open] > .sky-optional-summary) { margin-bottom: 16px; }
+.body :global(.sky-style-grid) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.body :global(.shell) { width: min(1120px, calc(100% - 40px)); }
+.body :global(.card), .body :global(.account-card), .body :global(.preflight), .body :global(.account-orders > li) { background: #f6fcff; border-color: #b6d3e4; box-shadow: none; }
+.body :global(.primary), .body :global(.btn-primary) { background: #ffd037; color: #071d3a; border-color: transparent; box-shadow: none; }
+.body :global(.secondary), .body :global(.btn-secondary) { background: #eef9ff; color: #071d3a; border-color: #8eb6cf; }
+.body :global(.btn), .body :global(.chip) { min-height: 44px; border: 1px solid #93b8ce; border-radius: 10px; padding: 9px 14px; background: #f4fbff; color: #071d3a; line-height: 1.5; }
+.body :global(.chip-active) { background: #d7efff; border: 2px solid #245578; font-weight: 700; }
+.body :global(.pill) { display: inline-block; color: #245578; font-size: 12px; padding: 4px 9px; border-radius: 6px; background: #dceffc; }
+.body :global(input), .body :global(select), .body :global(textarea) { max-width: 100%; min-width: 0; accent-color: #245578; }
+.body :global(input:not([type=checkbox]):not([type=radio])), .body :global(select), .body :global(textarea) { background: #fbfeff; border-color: #93b8ce; color: #071d3a; line-height: 1.5; }
+.body :global(button), .body :global(a) { touch-action: manipulation; }
+.body :global(:focus-visible) { outline: 3px solid #245578; outline-offset: 3px; }
+.body :global(.field-error), .body :global([role=alert]) { overflow-wrap: anywhere; }
+.body :global(.masthead) { height: auto; min-height: 72px; flex-wrap: wrap; padding-block: 16px; }
+.body :global(.brand-mark) { background: transparent; }
+@media (max-width: 600px) {
+  .body :global(.shell) { width: calc(100% - 32px); }
+  .body :global(.page) { padding-inline: 16px; }
+  .body :global(.card) { padding: 18px; }
+  .body :global(button), .body :global(.primary), .body :global(.secondary) { min-height: 44px; }
+  .body :global(.account-actions), .body :global(.account-auth-actions) { flex-wrap: wrap; }
+  .body :global(.checkout-details) { grid-template-columns: minmax(0, .7fr) minmax(0, 1fr); overflow-wrap: anywhere; }
+  .body :global(.sky-style-grid) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .body :global(.sky-style-grid > button) { padding: 10px; }
+  .body :global(.sky-style-grid strong) { font-size: 13px; }
+  .body :global(.sky-style-grid p) { font-size: 12px; }
+}

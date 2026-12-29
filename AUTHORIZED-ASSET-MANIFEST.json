@@ -1,0 +1,498 @@
+{
+  "schemaVersion": "1.0.0",
+  "sourceCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+  "totalIncludedAssets": 69,
+  "excludedSensitiveCategories": [
+    ".env* / real secrets / API keys / tokens",
+    "public/ops-assets/** (internal QA / operations artifacts)",
+    "public/assets/hybrid-covers/*-master.png (oversized master files excluded for lean AI Studio bundle)",
+    "app/api/** & server/** (backend, PostgreSQL, payment, factory runtime)",
+    "Customer photos, child PII, private customer artwork, internal prompts, Skills Academy answers",
+    ".git, node_modules, dist, .next, temp logs"
+  ],
+  "assets": [
+    {
+      "relativePath": "public/assets/customer-preview/cover-1.jpg",
+      "sha256": "207f0f675d95ec1dbfee211ff1dae6bcb3da5fedf9ed2b1e90bd7ffa667a310c",
+      "canonicalSourcePath": "public/assets/customer-preview/cover-1.jpg",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/assets/customer-preview/cover-3.jpg",
+      "sha256": "e62b2909a2585b13343ccf1dfd24e62c6729fcf7b0d6e9e2facd050abc73ab77",
+      "canonicalSourcePath": "public/assets/customer-preview/cover-3.jpg",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/assets/customer-preview/spread-01.jpg",
+      "sha256": "67afd60c2b34240f9e96eae47a7df6dfde8322bff8b92ebc0564633bca6ab42a",
+      "canonicalSourcePath": "public/assets/customer-preview/spread-01.jpg",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/assets/customer-preview/spread-13.jpg",
+      "sha256": "257cd5e3bf9ff14bb3ebd8b15711ba24f523fa7dd773f5fbe35af3963555301a",
+      "canonicalSourcePath": "public/assets/customer-preview/spread-13.jpg",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/assets/customer-preview/spread-15.jpg",
+      "sha256": "0ffccd57998602e275949a185caf66ab43b1026c0ec365db5868cd32e04d1353",
+      "canonicalSourcePath": "public/assets/customer-preview/spread-15.jpg",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/assets/customer-preview/spread-21.jpg",
+      "sha256": "f56e1e0c921da95a0a2cfab3fbf17d63a4b9c1b1cc376a6585dcfda06f99f8e1",
+      "canonicalSourcePath": "public/assets/customer-preview/spread-21.jpg",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/assets/hybrid-covers/dragon-480.webp",
+      "sha256": "f84079db23f1aa8a380b4da130c64c0be99650b151bfe3561147e7e9c17c0f8c",
+      "canonicalSourcePath": "public/assets/hybrid-covers/dragon-480.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/assets/hybrid-covers/dragon-800.webp",
+      "sha256": "bfdfa41d5159f8536d19a51d96595549a68ee8b074511b8b10ae08343f4801e9",
+      "canonicalSourcePath": "public/assets/hybrid-covers/dragon-800.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/assets/hybrid-covers/forest-480.webp",
+      "sha256": "5de8e8e0736e92f115280586d0e187cc46ae9c178b86437a2a72bdf943fc6729",
+      "canonicalSourcePath": "public/assets/hybrid-covers/forest-480.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/assets/hybrid-covers/forest-800.webp",
+      "sha256": "12c89498aa878085fda0e562f2957cafb84c9423b18197da40ee481fbc589567",
+      "canonicalSourcePath": "public/assets/hybrid-covers/forest-800.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/assets/hybrid-covers/ocean-480.webp",
+      "sha256": "0b5aa8a40a137c1e1ee98e7cad05d4183d15220ac401cd8f1d5f631c6a396fdd",
+      "canonicalSourcePath": "public/assets/hybrid-covers/ocean-480.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/assets/hybrid-covers/ocean-800.webp",
+      "sha256": "ee9ac75aacfce01b1ceb694626d26166dc3d4df08954bceef17226f82baf1670",
+      "canonicalSourcePath": "public/assets/hybrid-covers/ocean-800.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/assets/hybrid-covers/space-480.webp",
+      "sha256": "374328f064add1946fcbd590747631846765d2ae59fdb36e5bc54c0348dbef5f",
+      "canonicalSourcePath": "public/assets/hybrid-covers/space-480.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/assets/hybrid-covers/space-800.webp",
+      "sha256": "241ba32e87e73b97fee16a643f5343a77fcc5c9d36d0ec83d6c53d04a39e125c",
+      "canonicalSourcePath": "public/assets/hybrid-covers/space-800.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/assets/hybrid-covers/tina-dragon-480.webp",
+      "sha256": "35ab3e62ebb1b3b361449fdd47b6f403c62ced4e77499e30fb4b540b144fa072",
+      "canonicalSourcePath": "public/assets/hybrid-covers/tina-dragon-480.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/assets/hybrid-covers/tina-dragon-800.webp",
+      "sha256": "32309e18f7fdbf65b1989130cccc2484599f6c30d62b69bae5731ad28b36f15b",
+      "canonicalSourcePath": "public/assets/hybrid-covers/tina-dragon-800.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/assets/hybrid-covers/tina-forest-480.webp",
+      "sha256": "c1202fdab66ce2ceba9c05f32546dbdf4061c2e52a6c73d24fa89f490b15dbc3",
+      "canonicalSourcePath": "public/assets/hybrid-covers/tina-forest-480.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/assets/hybrid-covers/tina-forest-800.webp",
+      "sha256": "6641bb7dfd04e254d68775913fff50957f5b3e701504ab8f2447a9f0fa149743",
+      "canonicalSourcePath": "public/assets/hybrid-covers/tina-forest-800.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/assets/hybrid-covers/tina-ocean-480.webp",
+      "sha256": "aba755719af135c67051c73404aa298bf6d613ee4cb3ebbab7c39f14bd184289",
+      "canonicalSourcePath": "public/assets/hybrid-covers/tina-ocean-480.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/assets/hybrid-covers/tina-ocean-800.webp",
+      "sha256": "17b9aec6233c33a0b86d6763822bd4ef717a5fe133708d46f81c36c69bed3db6",
+      "canonicalSourcePath": "public/assets/hybrid-covers/tina-ocean-800.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/assets/hybrid-covers/tina-space-480.webp",
+      "sha256": "825e37f79bbe93a9ab0db3138389b595ab05cc7eb9644e6ae4643b24d43fe99c",
+      "canonicalSourcePath": "public/assets/hybrid-covers/tina-space-480.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/assets/hybrid-covers/tina-space-800.webp",
+      "sha256": "8bd16f5d866998d439d82ca942f2dc39f1b7f55b38d26c2e8b9fc356a7e18586",
+      "canonicalSourcePath": "public/assets/hybrid-covers/tina-space-800.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/brand/favicon.png",
+      "sha256": "5b79a6f266b2b6523f6f9e6ba4097d18b92a0819e788113fcb39f7942c569122",
+      "canonicalSourcePath": "public/brand/favicon.png",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/brand/icon-transparent.png",
+      "sha256": "458a9b80e09cd30abac582746dd95fa071a8f07615a1f48c59208da8a385a2f8",
+      "canonicalSourcePath": "public/brand/icon-transparent.png",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/brand/logo-bw-transparent.png",
+      "sha256": "d19b7fabaa265f6b9bcbce738bcd1d8266fec929f41c954074a227badcdbf099",
+      "canonicalSourcePath": "public/brand/logo-bw-transparent.png",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/brand/logo-color-transparent.png",
+      "sha256": "01b0ff4c8950f65cfe5b1bdba23b0a7e01e29455fd4019153022055ce5cd0df7",
+      "canonicalSourcePath": "public/brand/logo-color-transparent.png",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/hero-dobi-universe-mobile.webp",
+      "sha256": "5aac860a06872b90d7674b26682d988179a7de3f02bface2fde945133fbe16ac",
+      "canonicalSourcePath": "public/hero-dobi-universe-mobile.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/hero-dobi-universe.webp",
+      "sha256": "512065f91807690bf8d831ee5cbb06ead93e2f3c111f11c7ba762d83259a5556",
+      "canonicalSourcePath": "public/hero-dobi-universe.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/homepage/fonts/font-0.woff2",
+      "sha256": "b60ffb0ee2b4e09d71d67ff3ea16d6a23cf2e0cf637c5f4e36fff2e3b1465252",
+      "canonicalSourcePath": "public/homepage/fonts/font-0.woff2",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/homepage/fonts/font-1.woff2",
+      "sha256": "8ab6a1db2d7caeb46c742371da500d0f3de1dc6ec6bea2aef0106f678d7a1f8d",
+      "canonicalSourcePath": "public/homepage/fonts/font-1.woff2",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/homepage/fonts/font-2.woff2",
+      "sha256": "076831b98043f50f829b6c91db3be4a844641f1c95bccff5c886ed87c661a852",
+      "canonicalSourcePath": "public/homepage/fonts/font-2.woff2",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/homepage/fonts/font-3.woff2",
+      "sha256": "b4fc14ec283d54236fd302cdb92546f98ae0ff061ca5ee23453a02bdf4628791",
+      "canonicalSourcePath": "public/homepage/fonts/font-3.woff2",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/homepage/fonts/font-4.woff2",
+      "sha256": "50357df108c5d297ec4ece76aeddf49561f3794f67af077cfc2c711b7a75b439",
+      "canonicalSourcePath": "public/homepage/fonts/font-4.woff2",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/homepage/fonts/font-5.woff2",
+      "sha256": "32971ad7976930539a11c79ce91ce84092df7f25c5be716b594601842f10a7ae",
+      "canonicalSourcePath": "public/homepage/fonts/font-5.woff2",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/homepage/fonts/fonts.css",
+      "sha256": "0f8d95e69ac03fcee794411914f5a122cd13f7da2da908b2220d09de6db5c71f",
+      "canonicalSourcePath": "public/homepage/fonts/fonts.css",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/homepage/fonts/playfairdisplay-OFL.txt",
+      "sha256": "0bb2b43ffd21233963b5d0c0eb6f1abffa776ec53c56131b5818708f2730ffd6",
+      "canonicalSourcePath": "public/homepage/fonts/playfairdisplay-OFL.txt",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/homepage/fonts/plusjakartasans-OFL.txt",
+      "sha256": "f9a8e776b4b048227f2f046b8716083eb04b1539d9ad1d4b87e81c1df28f86e3",
+      "canonicalSourcePath": "public/homepage/fonts/plusjakartasans-OFL.txt",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/sky/Baloo2-Bold.ttf",
+      "sha256": "b49050cf21cf208061e644c7e1b32764bc030e435ffd2fefbd7b2111d2b2489c",
+      "canonicalSourcePath": "public/sky/Baloo2-Bold.ttf",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/sky/Baloo2-OFL.txt",
+      "sha256": "5af18ff0e6ff39f6f5a7119745e39550147661e4a1af6a9a3e86cdfd16febd18",
+      "canonicalSourcePath": "public/sky/Baloo2-OFL.txt",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/sky/Quicksand-Medium.ttf",
+      "sha256": "50a6caf101a335e465f0d5e030cd5d55952013abc6e903589f550571f1792718",
+      "canonicalSourcePath": "public/sky/Quicksand-Medium.ttf",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/sky/Quicksand-OFL.txt",
+      "sha256": "db1dcb4e75e698c7451a09c4961fdbe627901f7f0776d0f2e574af7bce7c58e7",
+      "canonicalSourcePath": "public/sky/Quicksand-OFL.txt",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/sky/Quicksand-SemiBold.ttf",
+      "sha256": "bbf8f3e2d8eb8434c2b49361ea5712127ce62f0aa3924360cfeeb4740bf08814",
+      "canonicalSourcePath": "public/sky/Quicksand-SemiBold.ttf",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/style-previews/artistic-gouache.webp",
+      "sha256": "b25b942694c6cacf522bab1e5173229252b3d9ee9c3922d9c0edf1f082913208",
+      "canonicalSourcePath": "public/style-previews/artistic-gouache.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/style-previews/cinematic-3d.webp",
+      "sha256": "165f3dc7516881a39867593dd9f3c67a626c12edfdb8bd3306aa0cc1a9c0ff85",
+      "canonicalSourcePath": "public/style-previews/cinematic-3d.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/style-previews/classic-fairytale.webp",
+      "sha256": "a4bb8299b984e761eeb3310726e1020f988bf697459bc822195ef3bcdf5b1788",
+      "canonicalSourcePath": "public/style-previews/classic-fairytale.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/style-previews/clay-world.webp",
+      "sha256": "8f062399297e860cbde0c4fad962525f88b5d63a8c3d501d17a6f2a9aabc183c",
+      "canonicalSourcePath": "public/style-previews/clay-world.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/style-previews/colored-pencil.webp",
+      "sha256": "908ba92b2c250b246342fe29737fc3cf3b2ae1ac5d8cb6f7b3e6ccf76c69f588",
+      "canonicalSourcePath": "public/style-previews/colored-pencil.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/style-previews/comic-adventure.webp",
+      "sha256": "2ae18dbed2ec06ae675232d716fd9bacd20031bddde02d0638f3127f6e90be47",
+      "canonicalSourcePath": "public/style-previews/comic-adventure.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/style-previews/doodle-fun.webp",
+      "sha256": "9cf5f0861058c827a7745f406d6607c92eb7947aa3d1e295c71846563fc26d5a",
+      "canonicalSourcePath": "public/style-previews/doodle-fun.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/style-previews/dreamy-floral.webp",
+      "sha256": "40015589675b7855c3bd7133c53a44bb59384b6670ea55171cc07419703a4eb4",
+      "canonicalSourcePath": "public/style-previews/dreamy-floral.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/style-previews/fabric-doll.webp",
+      "sha256": "d23384a3046a8e2bbe16259a09cada40937c1c8fc4af008c04a1705835a82424",
+      "canonicalSourcePath": "public/style-previews/fabric-doll.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/style-previews/flat-naive-fun.webp",
+      "sha256": "0e0d8acc50859a659747be30452f48cb81e83705f01991ca7033187a7c12872b",
+      "canonicalSourcePath": "public/style-previews/flat-naive-fun.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/style-previews/green-forest.webp",
+      "sha256": "7b8f61a64ce5fcd782fa3f38634828da5b17fbcf8ae787b8a9d0673711bd48b7",
+      "canonicalSourcePath": "public/style-previews/green-forest.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/style-previews/luminous-night-forest.webp",
+      "sha256": "faff9273d7077619adff7d241596392c94330850e6b6adfa70c7b54ec6103f7f",
+      "canonicalSourcePath": "public/style-previews/luminous-night-forest.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/style-previews/morandi-micro.webp",
+      "sha256": "b951e533dcf7bea154c284ad8d68a1040969f67ba0e4da085b1766c5db0a0e2f",
+      "canonicalSourcePath": "public/style-previews/morandi-micro.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/style-previews/nordic-minimal.webp",
+      "sha256": "75be0ba769b338d6effb7290bfafbf6bc800a19605931518caa530c4b8795d15",
+      "canonicalSourcePath": "public/style-previews/nordic-minimal.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/style-previews/oriental-3d-luminous.webp",
+      "sha256": "30314af9dbbe8de1444e6795d5ea73cace3f6255fdb31a1f079f30675e4d2ce0",
+      "canonicalSourcePath": "public/style-previews/oriental-3d-luminous.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/style-previews/paper-cut.webp",
+      "sha256": "214d19a099089bea935078dfb5df9419f1b5e4fe585f128f659717f45cf66102",
+      "canonicalSourcePath": "public/style-previews/paper-cut.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/style-previews/print-dream.webp",
+      "sha256": "c84e889c795c459155dd5512a9395a5a8989c09a50dcf82892233beef614dbd4",
+      "canonicalSourcePath": "public/style-previews/print-dream.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/style-previews/rough-line-healing.webp",
+      "sha256": "bb5c5e6012bfbb7f05dd8df52d8a612cec551a1f8281f8fc68557fe6797fc720",
+      "canonicalSourcePath": "public/style-previews/rough-line-healing.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/style-previews/soft-watercolor.webp",
+      "sha256": "983654eafdd6d3961ee10745810ee96023bcf7234162c887e0619225741b7cc3",
+      "canonicalSourcePath": "public/style-previews/soft-watercolor.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/v71/consistency-scene-01.webp",
+      "sha256": "595e54903feb54b82ef79c1863e79f919fd17ebeef098ba4639abd497aeca44d",
+      "canonicalSourcePath": "public/v71/consistency-scene-01.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/v71/consistency-scene-02.webp",
+      "sha256": "6c8a76b0cd3c059aea5189f4b50a8b6dd48c6cf1e569b8ba71d393402a6f807f",
+      "canonicalSourcePath": "public/v71/consistency-scene-02.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/v71/consistency-scene-03.webp",
+      "sha256": "31dde6f80a65bd4dc13612769505c13d62e44147f15824c298a4da5845a0575b",
+      "canonicalSourcePath": "public/v71/consistency-scene-03.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/v71/physical_hardcover_craft_1796797376302.jpg",
+      "sha256": "94732c654a64e59b0b322ecf09145eaef736bf98d800004c31d0962b5805dba8",
+      "canonicalSourcePath": "public/v71/physical_hardcover_craft_1796797376302.jpg",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/v71/physical_heirloom_book_1796797901348.jpg",
+      "sha256": "3fcacfdfe4f763bce1da762d3cb5cf68338d75783d71d85b54e5715234096d3e",
+      "canonicalSourcePath": "public/v71/physical_heirloom_book_1796797901348.jpg",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/v71/wizard-baby.webp",
+      "sha256": "98cdcf8594d853fc7cc7dfb6d0d41eb36c943a4e97024e8e93d1f4922edeada1",
+      "canonicalSourcePath": "public/v71/wizard-baby.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/v71/wizard-kid.webp",
+      "sha256": "b1af9ac8b28e4ea07879856750cb8ec8ee2b3fdd796ff9a1622d554ae7c3d0e1",
+      "canonicalSourcePath": "public/v71/wizard-kid.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    },
+    {
+      "relativePath": "public/v71/wizard-toddler.webp",
+      "sha256": "5d269aa71b1e6882cedf68c7ab52253cc01ce3a5944301eed958b6ca03b2c154",
+      "canonicalSourcePath": "public/v71/wizard-toddler.webp",
+      "canonicalCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "usageStatus": "APPROVED_CANONICAL_MARKETING_ASSET"
+    }
+  ]
+}

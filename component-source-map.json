@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.0.0",
+  "sourceCommitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+  "mappings": [
+    {
+      "playgroundPath": "src/components/hybrid/HybridHome.tsx",
+      "canonicalPath": "components/hybrid/HybridHome.tsx",
+      "commitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "notes": "Adapted Next.js Link/router to client-only adapter; centralized marketing copy via marketing-content.vi.json; added data-tb-content-id/data-tb-component-id."
+    },
+    {
+      "playgroundPath": "src/components/hybrid/Commercial116.tsx",
+      "canonicalPath": "components/hybrid/Commercial116.tsx",
+      "commitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "notes": "Zero-AI deterministic cover preview, 3-page spread flip, 6 optional Gift fields, simulated packages from protected-boundaries.readonly.json."
+    },
+    {
+      "playgroundPath": "src/components/hybrid/PhysicalBook.tsx",
+      "canonicalPath": "components/hybrid/PhysicalBook.tsx",
+      "commitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "notes": "Direct reuse of canonical PhysicalBook component and hybrid.module.css."
+    },
+    {
+      "playgroundPath": "src/components/hybrid/SampleBookExplorer.tsx",
+      "canonicalPath": "components/hybrid/SampleBookExplorer.tsx",
+      "commitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "notes": "Direct reuse with client-only ExcerptReader adapter using approved customer-preview spreads."
+    },
+    {
+      "playgroundPath": "src/components/hybrid/StyleExplorer.tsx",
+      "canonicalPath": "components/hybrid/StyleExplorer.tsx",
+      "commitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "notes": "Direct reuse of canonical StyleExplorer component."
+    },
+    {
+      "playgroundPath": "src/components/sky/JourneyHeader.tsx",
+      "canonicalPath": "components/sky/JourneyHeader.tsx",
+      "commitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "notes": "Adapted Next.js Link/usePathname to client-only router; preserved responsive mobile <details> menu."
+    },
+    {
+      "playgroundPath": "src/components/SiteFooter.tsx",
+      "canonicalPath": "components/SiteFooter.tsx",
+      "commitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "notes": "Adapted Next.js Link/usePathname to client-only router and playground siteConfig."
+    },
+    {
+      "playgroundPath": "src/pages/AboutPage.tsx",
+      "canonicalPath": "app/about/page.tsx",
+      "commitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "notes": "Adapted canonical About page with centralized marketing-content IDs."
+    },
+    {
+      "playgroundPath": "src/pages/CreatePage.tsx",
+      "canonicalPath": "app/create/page.tsx",
+      "commitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "notes": "Wraps CommercialPreview116 + CommercialTrust116 + CandidatePackages116 without server/factory coupling."
+    },
+    {
+      "playgroundPath": "src/pages/AnimationPlaygroundPage.tsx",
+      "canonicalPath": null,
+      "commitSha": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+      "notes": "New isolated /animation-playground route showcasing 9 motion primitives without altering homepage."
+    }
+  ]
+}

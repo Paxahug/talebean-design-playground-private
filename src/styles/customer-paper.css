@@ -1,0 +1,13 @@
+/* Shared luminous journey surfaces and navy brand chrome, after legacy styles. */
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400;font-display:swap;src:url('/homepage/fonts/font-2.woff2') format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:500;font-display:swap;src:url('/homepage/fonts/font-3.woff2') format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:600;font-display:swap;src:url('/homepage/fonts/font-4.woff2') format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:700;font-display:swap;src:url('/homepage/fonts/font-5.woff2') format('woff2')}
+body { background: #F8F6F2 !important; color: #171B46 !important; font-family:'Plus Jakarta Sans',system-ui,sans-serif!important; }
+body > footer { background: #0B1026 !important; color: #eee9df !important; padding: 32px 24px; }
+body > footer :is(strong,span,a,small) { color: #eee9df !important; }
+.tb-footer-logo{object-fit:contain;filter:brightness(0) invert(1);display:block}
+body > footer a { min-height: 44px; display: inline-flex; align-items: center; }
+button, a, summary { touch-action: manipulation; }
+:focus-visible { outline: 3px solid #0B796F !important; outline-offset: 3px; }
+dialog::backdrop { background: #171B4699; }

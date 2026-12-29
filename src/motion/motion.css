@@ -1,0 +1,156 @@
+/* TaleBean Motion Primitives — Lightweight CSS-first animations
+ * Supports prefers-reduced-motion, mobile safeguards, and interactive toggles.
+ */
+
+@keyframes tbSoftReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes tbFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tbSubtleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes tbStarTwinkle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes tbTitleTransition {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes tbWorldTransition {
+  0% {
+    opacity: 0.4;
+    transform: scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.tb-motion-soft-reveal {
+  animation: tbSoftReveal 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tb-motion-fade-slide {
+  animation: tbFadeSlide 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tb-motion-subtle-float {
+  animation: tbSubtleFloat 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.tb-motion-cta-hover {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tb-motion-cta-hover:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 12px 26px rgba(176, 130, 56, 0.28);
+}
+
+.tb-motion-star-twinkle {
+  display: inline-block;
+  animation: tbStarTwinkle 2.6s ease-in-out infinite;
+}
+
+.tb-motion-gentle-parallax {
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.tb-motion-book-tilt {
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+
+.tb-motion-book-tilt:hover {
+  transform: perspective(900px) rotateY(-6deg) rotateX(2deg) translateY(-4px);
+  box-shadow: 14px 20px 36px rgba(18, 28, 52, 0.22);
+}
+
+.tb-motion-title-transition {
+  animation: tbTitleTransition 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tb-motion-world-transition {
+  animation: tbWorldTransition 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Loading shimmer for image assets */
+.tb-asset-loading {
+  background: linear-gradient(90deg, #f3ede2 25%, #faf6ef 50%, #f3ede2 75%);
+  background-size: 200% 100%;
+}
+
+/* Mobile performance safeguards: disable heavy 3D tilt & parallax on small/touch viewports */
+@media (max-width: 767px), (hover: none) {
+  .tb-motion-book-tilt:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  .tb-motion-gentle-parallax {
+    transform: none !important;
+  }
+}
+
+/* Accessibility: respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .tb-motion-soft-reveal,
+  .tb-motion-fade-slide,
+  .tb-motion-subtle-float,
+  .tb-motion-star-twinkle,
+  .tb-motion-title-transition,
+  .tb-motion-world-transition {
+    animation: none !important;
+  }
+  .tb-motion-cta-hover,
+  .tb-motion-gentle-parallax,
+  .tb-motion-book-tilt {
+    transition: none !important;
+    transform: none !important;
+  }
+}
