@@ -167,12 +167,19 @@
   max-height: 430px;
 }
 
+.artFramePanoramic {
+  aspect-ratio: 2 / 1;
+  background: #fff9f0;
+  max-height: 430px;
+}
+
 .dialog[data-zoomed='true'] .artFrameCover {
   max-height: 540px;
   max-width: 540px;
 }
 
-.dialog[data-zoomed='true'] .artFrameInner {
+.dialog[data-zoomed='true'] .artFrameInner,
+.dialog[data-zoomed='true'] .artFramePanoramic {
   max-height: 520px;
 }
 
@@ -227,10 +234,15 @@
   font-size: clamp(25px, 3vw, 33px);
 }
 
-.dialog[data-zoomed='true'] .spreadText {
-  font-size: 18.5px;
-  line-height: 1.88;
+.dialog[data-zoomed='true'] .spreadText,
+.dialog[data-large-text='true'] .spreadText {
+  font-size: 19px;
+  line-height: 1.9;
   color: #242b47;
+}
+
+.dialog[data-large-text='true'] .spreadHeading {
+  font-size: clamp(24px, 2.8vw, 31px);
 }
 
 .finalInvite {

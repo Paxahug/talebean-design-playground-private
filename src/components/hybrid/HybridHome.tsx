@@ -7,7 +7,12 @@ import { enterJourney, saveJourneySelection } from '@/lib/customer-entry';
 import { journeyStorageKey } from '@/lib/customer-journey';
 import { PhysicalBook } from './PhysicalBook';
 import { OpenBookSpreadReader } from './OpenBookSpreadReader';
-import { HomeKeepsakeShowcase, HomeStepsAndEditions } from './HomeKeepsakeBand';
+import {
+  HomeEditionsSection,
+  HomeGiftValueSection,
+  HomeReadTogetherSection,
+  HomeStepsSection,
+} from './HomeKeepsakeBand';
 import { StyleExplorer } from './StyleExplorer';
 import { LikenessProof } from './LikenessShowcase';
 import { getCopy, getFaqItems } from '@/content/marketing-content';
@@ -171,13 +176,17 @@ export default function HybridHome() {
 
   const faqItems = getFaqItems(lang);
   const trustNote = getCopy('home.hero.trustNote', lang).trim();
-  const cleanDisplayName = name.trim() || t('bé', 'your child');
+  const trimmedName = name.trim();
+  const ctaLabel =
+    !trimmedName || trimmedName.length > 16
+      ? t('Tạo sách cho bé', 'Create child’s book')
+      : t(`Tạo sách cho ${trimmedName}`, `Create book for ${trimmedName}`);
   const activeCustomIdea = customIdea.trim();
   const isCustomMode = customIdeaOpen || Boolean(activeCustomIdea);
 
   return (
     <main className={s.home} data-tb-component-id="HybridHome">
-      {/* HERO BANNER */}
+      {/* 1. HERO BANNER */}
       <section className={s.hero} id="hero" data-tb-component-id="HeroSection">
         <picture className={s.heroArt}>
           <source media="(max-width:767px)" srcSet="/hero-dobi-universe-mobile.webp" />
@@ -226,7 +235,207 @@ export default function HybridHome() {
         </div>
       </section>
 
-      {/* MANIFESTO — ĐƯA LÊN NGAY SAU BANNER LỚN "TUỔI THƠ CON TRONG TỪNG TRANG SÁCH" */}
+      {/* 2. NHÂN VẬT GIỐNG CON */}
+      <LikenessProof />
+
+      {/* 3. LẬT THỬ VÀI TRANG SÁCH */}
+      <section
+        id="sample-reader"
+        data-tb-component-id="SampleBookExplorer"
+        className={wStyles.openBookBand}
+        aria-labelledby="open-book-heading"
+      >
+        <div className={wStyles.wrap}>
+          <div className={wStyles.openBookHeadingRow}>
+            <GoldFlourish />
+            <h2 id="open-book-heading">{t('Lật thử vài trang', 'Flip through sample pages')}</h2>
+            <GoldFlourish flip />
+          </div>
+          <p className={wStyles.openBookLead}>
+            {t(
+              'Đọc thử một đoạn truyện để cảm nhận nét vẽ và cách kể chuyện tiếng Việt ấm áp.',
+              'Flip through an open spread to feel the warm artwork and gentle storytelling cadence.'
+            )}
+          </p>
+          <OpenBookSpreadReader childName={name} />
+        </div>
+      </section>
+
+      {/* 4. CHỌN THẾ GIỚI CỦA CON */}
+      <section
+        id="worlds"
+        data-tb-component-id="WorldConfigurator"
+        className={wStyles.stripSection}
+        aria-labelledby="world-strip-heading"
+      >
+        <svg
+          className={wStyles.sparkleLayer}
+          viewBox="0 0 1200 300"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <circle cx="95" cy="48" r="1.8" fill="#ffd16a" />
+          <circle cx="430" cy="74" r="2.2" fill="#ffe7a6" />
+          <circle cx="770" cy="56" r="1.6" fill="#ffd16a" />
+          <circle cx="920" cy="224" r="2.1" fill="#ffe7a6" />
+          <circle cx="1090" cy="86" r="1.8" fill="#ffd16a" />
+          <path d="M465 92l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5 2.5-6Z" fill="#ffd16a" opacity="0.85" />
+          <path d="M845 78l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Z" fill="#ffd16a" opacity="0.8" />
+        </svg>
+
+        <div className={wStyles.wrap}>
+          <div className={wStyles.stripGrid}>
+            {/* Cột trái: Tiêu đề + Ô nhập tên bé + Hàng pill chọn nhanh */}
+            <div className={wStyles.leftCol}>
+              <h2 id="world-strip-heading" className={wStyles.stripHeading}>
+                {t('Câu chuyện của con bắt đầu từ đâu?', 'Where does your child’s story begin?')}
+              </h2>
+
+              <div className={wStyles.nameInputWrap}>
+                <span className={wStyles.nameIcon} aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="12" cy="8" r="4" />
+                    <path d="M5 20c0-3.8 3.1-6.5 7-6.5s7 2.7 7 6.5" />
+                  </svg>
+                </span>
+                <input
+                  id="home-child-name"
+                  type="text"
+                  maxLength={60}
+                  value={name}
+                  onChange={e => changeName(e.target.value)}
+                  placeholder={t('Nhập tên bé thường gọi...', 'Enter your child’s name...')}
+                  aria-label={t('Tên bé thường gọi', 'Your child’s name')}
+                  autoComplete="off"
+                  className={wStyles.nameInput}
+                />
+              </div>
+
+              <div
+                className={wStyles.pillsRow}
+                role="group"
+                aria-label={t('Chọn bối cảnh hoặc tự nhập ý tưởng riêng', 'Choose a setting or custom idea')}
+              >
+                {STRIP_WORLDS.map(item => {
+                  const active = !isCustomMode && world.id === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      aria-pressed={active}
+                      className={`${wStyles.worldPill} ${active ? wStyles.worldPillActive : ''}`}
+                      onClick={() => selectStripWorld(item.id)}
+                    >
+                      {active ? (
+                        <span className={wStyles.pillCheck} aria-hidden="true">
+                          ✓
+                        </span>
+                      ) : (
+                        <WorldPillIcon id={item.id} />
+                      )}
+                      <span>{lang === 'en' ? item.labelEn : item.labelVi}</span>
+                    </button>
+                  );
+                })}
+
+                <button
+                  type="button"
+                  aria-pressed={isCustomMode}
+                  className={`${wStyles.worldPill} ${
+                    isCustomMode ? wStyles.worldPillActive : wStyles.customIdeaPill
+                  }`}
+                  onClick={handleOpenCustomIdea}
+                >
+                  {isCustomMode && (
+                    <span className={wStyles.pillCheck} aria-hidden="true">
+                      ✓
+                    </span>
+                  )}
+                  <span>{t('✨ Ý tưởng riêng', '✨ Custom idea')}</span>
+                </button>
+              </div>
+
+              {isCustomMode && (
+                <div className={wStyles.customIdeaDrawer}>
+                  <input
+                    ref={customInputRef}
+                    id="home-custom-idea"
+                    type="text"
+                    maxLength={140}
+                    value={customIdea}
+                    onChange={e => changeCustomIdea(e.target.value)}
+                    placeholder={t(
+                      'Gõ bất kỳ chủ đề bé mê... vd: Khủng long xanh lái xe cứu hỏa',
+                      'Type any theme they love... e.g., Dinosaur driving a fire truck'
+                    )}
+                    aria-label={t('Nhập ý tưởng câu chuyện riêng của bé', 'Enter your child’s custom story idea')}
+                    className={wStyles.customIdeaInput}
+                  />
+                </div>
+              )}
+            </div>
+
+            {/* Cột giữa: Cuốn sách bìa cứng 3D đứng thẳng nổi bật */}
+            <div className={wStyles.centerBookCol}>
+              <div className={wStyles.bookScaleBox}>
+                <PhysicalBook
+                  worldId={world.id}
+                  name={name}
+                  customIdea={activeCustomIdea || undefined}
+                />
+              </div>
+            </div>
+
+            {/* Cột phải: Nút CTA vàng cá nhân hóa + Xem thử miễn phí */}
+            <div className={wStyles.rightCtaCol}>
+              <button
+                type="button"
+                className={wStyles.ctaPillBtn}
+                onClick={handleLaunchCreate}
+                aria-label={
+                  trimmedName
+                    ? t(`Tạo sách cho ${trimmedName}`, `Create a book for ${trimmedName}`)
+                    : t('Tạo sách cho bé', 'Create a book for your child')
+                }
+              >
+                <span>{ctaLabel}</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </button>
+              <p className={wStyles.ctaSubNote}>
+                {t('Xem thử miễn phí', 'Free preview')}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. QUY TRÌNH TẠO SÁCH (3 BƯỚC) */}
+      <HomeStepsSection />
+
+      {/* 6. PHONG CÁCH MINH HỌA */}
+      <section
+        id="styles"
+        data-tb-component-id="StyleExplorer"
+        className={s.stylesBandCompact}
+      >
+        <div className={s.wrap}>
+          <div className={s.stylesCompactHeader}>
+            <p className={s.kicker} data-tb-content-id="home.styles.kicker">
+              {getCopy('home.styles.kicker', lang)}
+            </p>
+            <h2 data-tb-content-id="home.styles.heading">{getCopy('home.styles.heading', lang)}</h2>
+            <p data-tb-content-id="home.styles.subtitle">{getCopy('home.styles.subtitle', lang)}</p>
+          </div>
+          <StyleExplorer childName={name} compact />
+        </div>
+      </section>
+
+      {/* 7. ĐỌC CÙNG CON / AUDIO / VIDEO */}
+      <HomeReadTogetherSection />
+
+      {/* 8. MANIFESTO CẢM XÚC — ĐẶT NGAY TRƯỚC GIÁ TRỊ QUÀ TẶNG & BẢNG GIÁ */}
       <section
         id="manifesto"
         data-tb-component-id="HomeManifesto"
@@ -344,200 +553,17 @@ export default function HybridHome() {
         </div>
       </section>
 
-      {/* KHỐI 1 — DẢI NGANG 3 CỘT: "CÂU CHUYỆN CỦA CON BẮT ĐẦU TỪ ĐÂU?" */}
-      <section
-        id="worlds"
-        data-tb-component-id="WorldConfigurator"
-        className={wStyles.stripSection}
-        aria-labelledby="world-strip-heading"
-      >
-        <svg
-          className={wStyles.sparkleLayer}
-          viewBox="0 0 1200 300"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <circle cx="95" cy="48" r="1.8" fill="#ffd16a" />
-          <circle cx="430" cy="74" r="2.2" fill="#ffe7a6" />
-          <circle cx="770" cy="56" r="1.6" fill="#ffd16a" />
-          <circle cx="920" cy="224" r="2.1" fill="#ffe7a6" />
-          <circle cx="1090" cy="86" r="1.8" fill="#ffd16a" />
-          <path d="M465 92l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5 2.5-6Z" fill="#ffd16a" opacity="0.85" />
-          <path d="M845 78l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Z" fill="#ffd16a" opacity="0.8" />
-        </svg>
+      {/* 9. SÁCH IN & GIÁ TRỊ QUÀ TẶNG */}
+      <HomeGiftValueSection childName={name} selectedWorldAsset={world.asset} />
 
-        <div className={wStyles.wrap}>
-          <div className={wStyles.stripGrid}>
-            {/* Cột trái: Tiêu đề + Ô nhập tên bé + Hàng pill chọn nhanh */}
-            <div className={wStyles.leftCol}>
-              <h2 id="world-strip-heading" className={wStyles.stripHeading}>
-                {t('Câu chuyện của con bắt đầu từ đâu?', 'Where does your child’s story begin?')}
-              </h2>
-
-              <div className={wStyles.nameInputWrap}>
-                <span className={wStyles.nameIcon} aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                    <circle cx="12" cy="8" r="4" />
-                    <path d="M5 20c0-3.8 3.1-6.5 7-6.5s7 2.7 7 6.5" />
-                  </svg>
-                </span>
-                <input
-                  id="home-child-name"
-                  type="text"
-                  maxLength={60}
-                  value={name}
-                  onChange={e => changeName(e.target.value)}
-                  placeholder={t('Nhập tên bé thường gọi...', 'Enter your child’s name...')}
-                  aria-label={t('Tên bé thường gọi', 'Your child’s name')}
-                  autoComplete="off"
-                  className={wStyles.nameInput}
-                />
-              </div>
-
-              <div
-                className={wStyles.pillsRow}
-                role="group"
-                aria-label={t('Chọn bối cảnh hoặc tự nhập ý tưởng riêng', 'Choose a setting or custom idea')}
-              >
-                {STRIP_WORLDS.map(item => {
-                  const active = !isCustomMode && world.id === item.id;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      aria-pressed={active}
-                      className={`${wStyles.worldPill} ${active ? wStyles.worldPillActive : ''}`}
-                      onClick={() => selectStripWorld(item.id)}
-                    >
-                      <WorldPillIcon id={item.id} />
-                      <span>{lang === 'en' ? item.labelEn : item.labelVi}</span>
-                    </button>
-                  );
-                })}
-
-                <button
-                  type="button"
-                  aria-pressed={isCustomMode}
-                  className={`${wStyles.worldPill} ${
-                    isCustomMode ? wStyles.worldPillActive : wStyles.customIdeaPill
-                  }`}
-                  onClick={handleOpenCustomIdea}
-                >
-                  <span>{t('✨ Ý tưởng riêng', '✨ Custom idea')}</span>
-                </button>
-              </div>
-
-              {isCustomMode && (
-                <div className={wStyles.customIdeaDrawer}>
-                  <input
-                    ref={customInputRef}
-                    id="home-custom-idea"
-                    type="text"
-                    maxLength={140}
-                    value={customIdea}
-                    onChange={e => changeCustomIdea(e.target.value)}
-                    placeholder={t(
-                      'Gõ bất kỳ chủ đề bé mê... vd: Khủng long xanh lái xe cứu hỏa',
-                      'Type any theme they love... e.g., Dinosaur driving a fire truck'
-                    )}
-                    aria-label={t('Nhập ý tưởng câu chuyện riêng của bé', 'Enter your child’s custom story idea')}
-                    className={wStyles.customIdeaInput}
-                  />
-                </div>
-              )}
-            </div>
-
-            {/* Cột giữa: Cuốn sách bìa cứng 3D đứng thẳng nổi bật */}
-            <div className={wStyles.centerBookCol}>
-              <div className={wStyles.bookScaleBox}>
-                <PhysicalBook
-                  worldId={world.id}
-                  name={name}
-                  customIdea={activeCustomIdea || undefined}
-                />
-              </div>
-            </div>
-
-            {/* Cột phải: Nút CTA vàng cá nhân hóa + Xem thử miễn phí */}
-            <div className={wStyles.rightCtaCol}>
-              <button
-                type="button"
-                className={wStyles.ctaPillBtn}
-                onClick={handleLaunchCreate}
-              >
-                <span>
-                  {t(
-                    `Tạo cuốn sách cho ${cleanDisplayName}`,
-                    `Create a book for ${cleanDisplayName}`
-                  )}
-                </span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <polyline points="9 18 15 12 9 6" />
-                </svg>
-              </button>
-              <p className={wStyles.ctaSubNote}>
-                {t('Xem thử miễn phí', 'Free preview')}
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* BẰNG CHỨNG CHẤT LƯỢNG: NHÂN VẬT GIỐNG CON */}
-      <LikenessProof />
-
-      {/* KHỐI 2 — LẬT THỬ VÀI TRANG (SÁCH BÌA CỨNG MỞ 2 TRANG ĐÔI THẬT) */}
-      <section
-        id="sample-reader"
-        data-tb-component-id="SampleBookExplorer"
-        className={wStyles.openBookBand}
-        aria-labelledby="open-book-heading"
-      >
-        <div className={wStyles.wrap}>
-          <div className={wStyles.openBookHeadingRow}>
-            <GoldFlourish />
-            <h2 id="open-book-heading">{t('Lật thử vài trang', 'Flip through sample pages')}</h2>
-            <GoldFlourish flip />
-          </div>
-          <p className={wStyles.openBookLead}>
-            {t(
-              'Đọc thử một đoạn truyện để cảm nhận nét vẽ và cách kể chuyện tiếng Việt ấm áp.',
-              'Flip through an open spread to feel the warm artwork and gentle storytelling cadence.'
-            )}
-          </p>
-          <OpenBookSpreadReader childName={name} />
-        </div>
-      </section>
-
-      {/* KHỐI 3 — ĐỌC CÙNG CON + TỪ TRANG GIẤY ĐẾN MÓN QUÀ */}
-      <HomeKeepsakeShowcase childName={name} selectedWorldAsset={world.asset} />
-
-      {/* PHONG CÁCH VẼ NỔI BẬT GỌN NHẸ */}
-      <section
-        id="styles"
-        data-tb-component-id="StyleExplorer"
-        className={s.stylesBandCompact}
-      >
-        <div className={s.wrap}>
-          <div className={s.stylesCompactHeader}>
-            <p className={s.kicker} data-tb-content-id="home.styles.kicker">
-              {getCopy('home.styles.kicker', lang)}
-            </p>
-            <h2 data-tb-content-id="home.styles.heading">{getCopy('home.styles.heading', lang)}</h2>
-            <p data-tb-content-id="home.styles.subtitle">{getCopy('home.styles.subtitle', lang)}</p>
-          </div>
-          <StyleExplorer childName={name} compact />
-        </div>
-      </section>
-
-      {/* KHỐI 4 — CÁCH TẠO SÁCH (3 BƯỚC NGANG >) + CHỌN PHIÊN BẢN CHO CON */}
-      <HomeStepsAndEditions
+      {/* 10. BẢNG GIÁ (CHỌN PHIÊN BẢN CHO CON) */}
+      <HomeEditionsSection
         childName={name}
         worldId={world.id}
         customIdea={activeCustomIdea}
       />
 
-      {/* QUYỀN RIÊNG TƯ & 4 CÂU HỎI CỐT LÕI */}
+      {/* 11 & 12. TRUST & PRIVACY + FAQ */}
       <section className={s.homeFaqBand}>
         <div className={s.wrap}>
           <CommercialTrust116 />

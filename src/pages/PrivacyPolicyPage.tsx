@@ -33,15 +33,15 @@ export default function PrivacyPolicyPage() {
       ],
       bulletsVi: [
         'Không cần tải ảnh thật để xem thử bìa mẫu và lật trang mẫu trên trình duyệt.',
-        'Ảnh của bé chỉ được sử dụng duy nhất cho mục đích dựng minh họa cho cuốn sách mà phụ huynh đặt hàng.',
-        'TaleBean tuyệt đối không sử dụng ảnh của bé để huấn luyện mô hình AI công khai, không bán, cho thuê hoặc chia sẻ hình ảnh trẻ em cho bên quảng cáo thứ ba.',
-        'Không đăng tải hình ảnh thật của khách hàng lên website hay mạng xã hội nếu chưa có văn bản đồng ý riêng biệt từ phụ huynh.',
+        'Ảnh của bé chỉ được sử dụng cho mục đích dựng minh họa cho cuốn sách mà phụ huynh đặt hàng.',
+        'Định hướng vận hành của TaleBean là không bán, cho thuê hoặc chia sẻ hình ảnh trẻ em cho bên quảng cáo thứ ba; mọi chính sách xử lý dữ liệu khi kết nối hệ thống thật sẽ được công bố chi tiết trước khi mở đặt hàng.',
+        'Không đăng tải hình ảnh thật của khách hàng lên website hay mạng xã hội nếu chưa có sự đồng ý riêng biệt từ phụ huynh.',
       ],
       bulletsEn: [
         'No real child photo is required to browse sample covers or test the book preview.',
-        'Uploaded photos are used solely to generate illustrations for the specific book ordered by the parent.',
-        'TaleBean never uses children’s photos to train public AI models, and never sells or shares photos with third-party advertisers.',
-        'Customer photos are never displayed in marketing materials without separate, explicit written consent.',
+        'Uploaded photos are intended solely to generate illustrations for the specific book ordered by the parent.',
+        'TaleBean’s operating principle is never to sell, rent, or share children’s photos with third-party advertisers; full production data-processing notices will be published before live ordering opens.',
+        'Customer photos are never displayed in marketing materials without separate, explicit consent from parents.',
       ],
     },
     {
@@ -61,15 +61,15 @@ export default function PrivacyPolicyPage() {
     },
     {
       id: 'retention',
-      titleVi: '4. Thời hạn lưu trữ & Xóa dữ liệu tự động',
-      titleEn: '4. Data Retention & Deletion Schedule',
+      titleVi: '4. Định hướng lưu trữ & Xóa dữ liệu khi vận hành chính thức',
+      titleEn: '4. Planned Data Retention & Deletion Policy',
       bodyVi: [
-        'TaleBean áp dụng thời hạn lưu trữ rõ ràng và tự động dọn dẹp dữ liệu: bản nháp trong tài khoản được giữ tối đa 30 ngày, ảnh gốc dùng để dựng minh họa được xóa tự động sau 90 ngày (hoặc xóa ngay khi phụ huynh yêu cầu sau khi nhận sách), và tệp sách PDF thành phẩm được lưu giữ 365 ngày để gia đình tải lại bất kỳ lúc nào.',
-        'Trong phiên xem thử trên trình duyệt hiện tại, mọi tùy chỉnh của bạn được giữ cục bộ trên thiết bị và không gửi ảnh của bé ra ngoài.',
+        'Trong phiên xem thử trên trình duyệt hiện tại, mọi tùy chỉnh và ảnh bạn chọn chỉ hiển thị tạm cục bộ trên thiết bị và không gửi ra máy chủ ngoài.',
+        'Khi hệ thống đặt in chính thức đi vào hoạt động, TaleBean dự kiến áp dụng thời hạn lưu trữ tối giản (bản nháp tài khoản, ảnh tham chiếu và tệp PDF thành phẩm có thời hạn tự động dọn dẹp rõ ràng, đồng thời hỗ trợ xóa sớm theo yêu cầu của phụ huynh sau khi nhận sách).',
       ],
       bodyEn: [
-        'TaleBean follows strict, automatic data-retention limits: saved account drafts are kept for up to 30 days, original reference photos are automatically deleted after 90 days (or immediately upon parent request after delivery), and finished PDFs remain accessible for 365 days.',
-        'During this local browser preview, all selections remain strictly on your device with zero external photo uploads.',
+        'During this local browser preview, all selections and any photos you preview stay temporarily on your device with no external uploads.',
+        'When live ordering launches, TaleBean plans to apply minimal retention periods with scheduled cleanup for drafts, reference photos, and finished PDFs, alongside parent-requested early deletion after delivery.',
       ],
     },
     {

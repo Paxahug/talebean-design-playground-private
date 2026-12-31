@@ -54,7 +54,7 @@ export function JourneyHeader() {
 
   const studio = path === '/create';
   const home = path === '/';
-  const darkHeader = home || path === '/video';
+  const darkHeader = home || path === '/video' || path === '/stories';
 
   const closeDrawer = () => setDrawerOpen(false);
 

@@ -69,8 +69,31 @@ export function PhysicalBook({
                 ? t('✨ THẾ GIỚI RIÊNG CỦA BÉ', "✨ YOUR CHILD'S OWN WORLD")
                 : t('TALEBEAN · CÂU CHUYỆN CỦA', 'TALEBEAN · STORY OF')}
             </small>
-            <strong>{displayName}</strong>
-            <span>{subtitleText}</span>
+            <strong
+              style={
+                displayName.length > 18
+                  ? { fontSize: 'clamp(15px, 1.35vw, 19px)', lineHeight: 1.24 }
+                  : displayName.length > 12
+                    ? { fontSize: 'clamp(17px, 1.6vw, 22px)', lineHeight: 1.22 }
+                    : undefined
+              }
+            >
+              {displayName}
+            </strong>
+            <span
+              style={
+                subtitleText.length > 42
+                  ? {
+                      display: '-webkit-box',
+                      WebkitLineClamp: 2,
+                      WebkitBoxOrient: 'vertical',
+                      overflow: 'hidden',
+                    }
+                  : undefined
+              }
+            >
+              {subtitleText}
+            </span>
           </div>
         )}
       </div>

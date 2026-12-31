@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from '@/adapters/router';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { enterJourney } from '@/lib/customer-entry';
@@ -36,6 +36,7 @@ export function OpenBookSpreadReader({ childName }: { childName?: string }) {
   const [pageIdx, setPageIdx] = useState(0);
   const [largeText, setLargeText] = useState(false);
   const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
   const activeBook =
     STORY_LIBRARY_BOOKS.find(b => b.id === bookId) ?? STORY_LIBRARY_BOOKS[0];
@@ -67,6 +68,25 @@ export function OpenBookSpreadReader({ childName }: { childName?: string }) {
 
   function handleNext() {
     setPageIdx(p => Math.min(totalPages - 1, p + 1));
+  }
+
+  function handleTouchStart(e: React.TouchEvent<HTMLDivElement>) {
+    const touch = e.touches[0];
+    if (!touch) return;
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+  }
+
+  function handleTouchEnd(e: React.TouchEvent<HTMLDivElement>) {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    const touch = e.changedTouches[0];
+    if (!start || !touch) return;
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy)) {
+      if (dx < 0) handleNext();
+      else handlePrev();
+    }
   }
 
   const cleanChildName = childName?.trim();
@@ -140,7 +160,11 @@ export function OpenBookSpreadReader({ childName }: { childName?: string }) {
           </svg>
         </button>
 
-        <div className={s.hardcoverOuter}>
+        <div
+          className={s.hardcoverOuter}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
           <div className={s.pagesStack}>
             <div className={s.spineCrease} aria-hidden="true" />
 

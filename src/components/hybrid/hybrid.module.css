@@ -63,10 +63,23 @@
   align-items: center;
   width: 100%;
   min-height: clamp(560px, 74vh, 720px);
-  padding: 0;
+  padding: 0 0 22px;
   overflow: hidden;
   isolation: isolate;
   background: #070c1f;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: -1px;
+  height: 26px;
+  background: #f8f6f2;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  pointer-events: none;
+  z-index: 3;
 }
 
 .heroArt {
@@ -100,7 +113,7 @@
   background:
     radial-gradient(ellipse 58% 78% at 18% 50%, rgba(7, 12, 31, 0.72) 0%, rgba(7, 12, 31, 0.36) 52%, transparent 100%),
     linear-gradient(90deg, rgba(7, 12, 31, 0.84) 0%, rgba(7, 12, 31, 0.56) 28%, rgba(7, 12, 31, 0.16) 50%, transparent 68%),
-    linear-gradient(180deg, rgba(9, 14, 34, 0.42) 0%, transparent 16%, transparent 78%, #0d1533 100%);
+    linear-gradient(180deg, rgba(9, 14, 34, 0.42) 0%, transparent 16%, transparent 78%, rgba(11, 16, 38, 0.88) 100%);
 }
 
 .parchmentGlow {

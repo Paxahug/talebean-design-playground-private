@@ -1,5 +1,11 @@
 .sectionCream {
-  padding: clamp(54px, 6.5vw, 84px) 0;
+  padding: clamp(50px, 6vw, 76px) 0;
+  background: #fff9f0;
+  color: #171b46;
+}
+
+.sectionCreamCompact {
+  padding: clamp(44px, 5vw, 66px) 0;
   background: #fff9f0;
   color: #171b46;
 }
@@ -26,11 +32,11 @@
 
 .mediaFrame {
   position: relative;
-  border-radius: 22px;
+  border-radius: 18px;
   overflow: hidden;
-  border: 1px solid #e7dbbf;
+  border: 1px solid rgba(231, 219, 191, 0.85);
   background: #141a3c;
-  box-shadow: 0 22px 46px rgba(23, 27, 70, 0.11);
+  box-shadow: 0 16px 40px -12px rgba(23, 27, 70, 0.12);
 }
 
 .mediaImg {
@@ -103,6 +109,33 @@
   flex-shrink: 0;
 }
 
+.audioVideoNote {
+  margin-top: 2px;
+}
+
+.audioVideoLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: #171b46;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(194, 142, 39, 0.7);
+  transition: color 150ms ease;
+}
+
+.audioVideoLink svg {
+  color: #a9781c;
+  flex-shrink: 0;
+}
+
+.audioVideoLink:hover {
+  color: #825e18;
+}
+
 /* Row 2: 3 interactive close-up tabs [Bìa sách] · [Trang ruột] · [Lời đề tặng] */
 .detailTabs {
   display: flex;
@@ -112,7 +145,7 @@
 }
 
 .sectionCream button.detailTab {
-  min-height: 38px;
+  min-height: 40px;
   padding: 0 18px;
   border-radius: 999px;
   border: 1px solid #e2d4b8;
@@ -146,10 +179,10 @@
   position: relative;
   border-radius: 16px;
   overflow: hidden;
-  border: 1px solid #e5d8bd;
+  border: 1px solid rgba(229, 216, 189, 0.9);
   background: #faf3e4;
   aspect-ratio: 16 / 9;
-  box-shadow: 0 14px 32px rgba(23, 27, 70, 0.08);
+  box-shadow: 0 16px 40px -12px rgba(23, 27, 70, 0.12);
 }
 
 .closeupImg {
@@ -433,6 +466,10 @@
   font-size: 14px;
   font-weight: 500;
   color: #4b5370;
+}
+
+.editionsBlockStandalone {
+  margin-top: 0;
 }
 
 @media (max-width: 900px) {

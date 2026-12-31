@@ -13,12 +13,24 @@
 /* ===== 1. HERO KHO TRUYỆN ===== */
 .heroBanner {
   position: relative;
-  padding: clamp(56px, 7vw, 92px) 0 clamp(54px, 6.5vw, 84px);
+  padding: clamp(56px, 7vw, 92px) 0 clamp(68px, 7.5vw, 98px);
   background:
     radial-gradient(ellipse 68% 72% at 80% 24%, rgba(255, 209, 106, 0.14), transparent 64%),
-    linear-gradient(180deg, #0b1026 0%, #171b46 100%);
+    linear-gradient(180deg, #0b1026 0%, #151b42 78%, #1a214d 100%);
   color: #fff9f0;
-  border-bottom: 1px solid rgba(244, 211, 138, 0.18);
+  overflow: hidden;
+}
+
+.heroBanner::after {
+  content: '';
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: -1px;
+  height: 28px;
+  background: #fff9f0;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  pointer-events: none;
 }
 
 .heroGrid {
@@ -43,6 +55,7 @@
   color: #ffd16a;
 }
 
+.page .heroBanner h1.heroTitle,
 .heroTitle {
   margin: 0;
   font-family: 'Lora Variable', Georgia, serif;
@@ -54,12 +67,13 @@
   text-wrap: balance;
 }
 
+.page .heroBanner p.heroLead,
 .heroLead {
   margin: 0;
   max-width: 58ch;
   font-size: clamp(15.5px, 1.45vw, 17.5px);
   line-height: 1.72;
-  color: rgba(255, 249, 240, 0.88);
+  color: rgba(255, 249, 240, 0.92);
 }
 
 .heroActions {

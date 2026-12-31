@@ -6,8 +6,8 @@ export const SITE_CONFIG = {
   supportEmail: 'hello@talebean.example',
   phoneDisplay: '0900 000 000 (Mô phỏng)',
   phoneHref: 'tel:+84900000000',
-  privacyPath: '/about',
-  termsPath: '/about',
-  photoRetentionLabel: 'không tải ảnh trong Playground',
+  privacyPath: '/privacy-policy',
+  termsPath: '/terms-of-service',
+  photoRetentionLabel: 'chỉ hiển thị tạm cục bộ ở bản xem trước',
   illustrationRetentionLabel: 'chỉ hiển thị mẫu cục bộ',
 } as const;

@@ -1,7 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '@/i18n/LanguageContext';
 import type { StoryLibraryBook } from './storiesCatalog';
 import s from './StoryReaderModal.module.css';
+
+// Panoramic 1600x800 double-page illustrations (Bé Bông + Milo) that must use object-fit: contain
+// so neither Bé Bông on the left nor puppy Milo on the right is ever cropped.
+function isPanoramicSpread(src: string): boolean {
+  return src.includes('/assets/customer-preview/spread-');
+}
 
 function ZoomIcon({ zoomed }: { zoomed: boolean }) {
   return (
@@ -36,7 +42,12 @@ export function StoryReaderModal({
   const { lang, t } = useLanguage();
   const [page, setPage] = useState(0);
   const [zoomed, setZoomed] = useState(false);
+  const [largeText, setLargeText] = useState(false);
   const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
+
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
   // Reset to page 1 whenever a new book is opened
   useEffect(() => {
@@ -57,11 +68,16 @@ export function StoryReaderModal({
     };
   }, [book]);
 
-  // Lock body scroll & wire keyboard navigation while open
+  // Save/restore focus, lock body scroll & wire keyboard navigation while open
   useEffect(() => {
     if (!book) return;
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+
+    const focusTimer = window.requestAnimationFrame(() => {
+      closeBtnRef.current?.focus();
+    });
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -76,8 +92,10 @@ export function StoryReaderModal({
 
     window.addEventListener('keydown', onKeyDown);
     return () => {
+      window.cancelAnimationFrame(focusTimer);
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
+      previousFocusRef.current?.focus?.();
     };
   }, [book, onClose]);
 
@@ -91,6 +109,29 @@ export function StoryReaderModal({
   const spreadBody = lang === 'en' ? spread.textEn : spread.textVi;
   const isLastPage = idx === total - 1;
   const isImageReady = loadedSrc === spread.image;
+  const panoramic = isPanoramicSpread(spread.image);
+
+  function handleTouchStart(e: React.TouchEvent<HTMLDivElement>) {
+    const touch = e.touches[0];
+    if (!touch) return;
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+  }
+
+  function handleTouchEnd(e: React.TouchEvent<HTMLDivElement>) {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    const touch = e.changedTouches[0];
+    if (!start || !touch) return;
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy)) {
+      if (dx < 0) {
+        setPage(p => Math.min(total - 1, p + 1));
+      } else {
+        setPage(p => Math.max(0, p - 1));
+      }
+    }
+  }
 
   return (
     <div
@@ -106,6 +147,7 @@ export function StoryReaderModal({
         aria-modal="true"
         aria-labelledby="story-reader-title"
         data-zoomed={zoomed ? 'true' : 'false'}
+        data-large-text={largeText ? 'true' : 'false'}
       >
         <div className={s.topBar}>
           <div className={s.topMeta}>
@@ -118,6 +160,24 @@ export function StoryReaderModal({
           </div>
 
           <div className={s.topControls}>
+            <button
+              type="button"
+              className={s.zoomBtn}
+              aria-pressed={largeText}
+              onClick={() => setLargeText(v => !v)}
+              aria-label={
+                largeText
+                  ? t('Chuyển về cỡ chữ tiêu chuẩn', 'Switch to standard text size')
+                  : t('Tăng cỡ chữ để đọc rõ hơn', 'Increase text size')
+              }
+            >
+              <span aria-hidden="true" style={{ fontFamily: "'Lora Variable', Georgia, serif", fontWeight: 700 }}>
+                Aa
+              </span>
+              <span className={s.zoomBtnText}>
+                {largeText ? t('Cỡ chuẩn', 'Normal text') : t('Cỡ chữ lớn', 'Large text')}
+              </span>
+            </button>
             <button
               type="button"
               className={s.zoomBtn}
@@ -135,6 +195,7 @@ export function StoryReaderModal({
               </span>
             </button>
             <button
+              ref={closeBtnRef}
               type="button"
               className={s.closeBtn}
               onClick={onClose}
@@ -145,10 +206,20 @@ export function StoryReaderModal({
           </div>
         </div>
 
-        <div className={s.body}>
+        <div
+          className={s.body}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
           <div className={s.spreadGrid}>
             <div
-              className={`${s.artFrame} ${spread.isCover ? s.artFrameCover : s.artFrameInner}`}
+              className={`${s.artFrame} ${
+                spread.isCover
+                  ? s.artFrameCover
+                  : panoramic
+                    ? s.artFramePanoramic
+                    : s.artFrameInner
+              }`}
             >
               <img
                 key={spread.image}
@@ -156,7 +227,9 @@ export function StoryReaderModal({
                 alt={spreadTitle}
                 decoding="async"
                 onLoad={() => setLoadedSrc(spread.image)}
-                className={`${s.artImg} ${spread.isCover ? s.artImgCover : ''} ${isImageReady ? s.artImgReady : ''}`}
+                className={`${s.artImg} ${
+                  spread.isCover || panoramic ? s.artImgCover : ''
+                } ${isImageReady ? s.artImgReady : ''}`}
               />
             </div>
 

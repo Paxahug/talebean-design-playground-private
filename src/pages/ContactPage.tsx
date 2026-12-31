@@ -62,11 +62,16 @@ export default function ContactPage() {
 
               {submitted ? (
                 <div className={s.statusNote} role="status">
-                  <strong>{t('Đã ghi nhận lời nhắn mô phỏng!', 'Preview message recorded!')}</strong>
+                  <strong>
+                    {t(
+                      'Biểu mẫu xem trước — chưa kết nối hộp thư gửi thật',
+                      'Preview form — not yet connected to live support inbox'
+                    )}
+                  </strong>
                   <p style={{ margin: '8px 0 12px' }}>
                     {t(
-                      `Cảm ơn ${name}. Trong môi trường Design Playground này, biểu mẫu chỉ mô phỏng trải nghiệm người dùng và không gửi dữ liệu ra máy chủ ngoài.`,
-                      `Thank you, ${name}. In this Design Playground preview, the form demonstrates the user flow locally without transmitting data externally.`
+                      `Cảm ơn ${name}. Nội dung bạn vừa nhập chỉ hiển thị tạm trên trình duyệt ở bản xem trước này và chưa được gửi đi. Khi cần hỗ trợ trực tiếp, vui lòng liên hệ qua email ${SITE_CONFIG.supportEmail}.`,
+                      `Thank you, ${name}. What you entered stays locally in your browser in this preview and has not been sent. For direct support, please email ${SITE_CONFIG.supportEmail}.`
                     )}
                   </p>
                   <button
@@ -77,7 +82,7 @@ export default function ContactPage() {
                       setMessage('');
                     }}
                   >
-                    {t('Gửi một câu hỏi khác', 'Send another note')}
+                    {t('Quay lại biểu mẫu', 'Back to form')}
                   </button>
                 </div>
               ) : (

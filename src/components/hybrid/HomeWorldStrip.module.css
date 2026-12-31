@@ -1,15 +1,35 @@
-/* Compact 3-Column Starry Midnight Navy World Selector Strip (~260–300px Desktop) */
+/* Compact 3-Column Starry Midnight Navy World Selector Strip */
 .stripSection {
   position: relative;
   overflow: hidden;
-  padding: clamp(28px, 3.4vw, 42px) 0;
+  padding: clamp(46px, 5vw, 68px) 0;
   background:
     radial-gradient(circle at 18% 24%, rgba(255, 209, 106, 0.14), transparent 28%),
     radial-gradient(circle at 82% 72%, rgba(255, 209, 106, 0.12), transparent 30%),
     linear-gradient(125deg, #0d1332 0%, #171b46 52%, #11173b 100%);
   color: #fff9f0;
-  border-top: 1px solid rgba(244, 211, 138, 0.16);
-  border-bottom: 1px solid rgba(244, 211, 138, 0.18);
+}
+
+.stripSection::before,
+.stripSection::after {
+  content: '';
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  height: 22px;
+  background: #fff9f0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.stripSection::before {
+  top: -1px;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+
+.stripSection::after {
+  bottom: -1px;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
 }
 
 .sparkleLayer {
@@ -22,15 +42,15 @@
 .wrap {
   position: relative;
   z-index: 2;
-  max-width: 1140px;
+  max-width: 1180px;
   margin: 0 auto;
   padding: 0 clamp(20px, 4vw, 44px);
 }
 
 .stripGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(216px, 244px) minmax(236px, 0.92fr);
-  gap: clamp(24px, 3.4vw, 44px);
+  grid-template-columns: minmax(0, 1.15fr) minmax(210px, 240px) minmax(244px, 0.96fr);
+  gap: clamp(28px, 3.8vw, 52px);
   align-items: center;
 }
 
@@ -104,16 +124,16 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 38px;
+  min-height: 40px;
   padding: 0 14px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 249, 240, 0.38);
+  border: 1.5px solid rgba(255, 249, 240, 0.36);
   background: rgba(255, 249, 240, 0.08);
   color: #fff9f0;
   font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 150ms ease, border-color 150ms ease, color 150ms ease, transform 140ms ease;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
 }
 
 .stripSection button.worldPill:hover {
@@ -134,15 +154,25 @@
 
 .stripSection button.worldPillActive {
   background: #ffd16a;
-  border-color: #ffd16a;
+  border-color: #fff9f0;
   color: #171b46;
-  font-weight: 700;
+  font-weight: 800;
+  box-shadow: 0 0 0 2px rgba(255, 209, 106, 0.42), 0 8px 18px rgba(4, 8, 24, 0.28);
 }
 
 .stripSection button.worldPillActive:hover {
   background: #f5c24f;
-  border-color: #f5c24f;
+  border-color: #fff9f0;
   color: #171b46;
+}
+
+.pillCheck {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
 }
 
 .customIdeaDrawer {
@@ -157,7 +187,7 @@
 .customIdeaInput {
   flex: 1 1 auto;
   min-width: 0;
-  height: 42px;
+  height: 44px;
   padding: 0 14px;
   border-radius: 10px;
   border: 1px solid rgba(255, 209, 106, 0.68);
@@ -172,19 +202,20 @@
   box-shadow: 0 0 0 3px rgba(255, 209, 106, 0.3);
 }
 
-/* Center Column: Upright 3D Hardcover Book (strictly contained so zero overlap) */
+/* Center Column: Upright 3D Hardcover Book (strictly isolated so zero overlap) */
 .centerBookCol {
   display: flex;
   align-items: center;
   justify-content: center;
   min-width: 0;
+  padding: 8px 10px;
   position: relative;
   z-index: 1;
 }
 
 .bookScaleBox {
   width: 100%;
-  max-width: 232px;
+  max-width: 218px;
   margin: 0 auto;
 }
 
@@ -206,6 +237,7 @@
   position: relative;
   z-index: 2;
   min-width: 0;
+  padding-left: 4px;
 }
 
 .stripSection button.ctaPillBtn {
@@ -213,19 +245,26 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 50px;
-  padding: 10px 24px;
+  min-height: 52px;
+  padding: 12px 24px;
   border-radius: 999px;
   border: 1px solid #ffd16a;
   background: #ffd16a;
   color: #171b46;
   font-size: 15px;
   font-weight: 700;
+  line-height: 1.32;
+  text-align: center;
   cursor: pointer;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: break-word;
   max-width: 100%;
   box-shadow: 0 12px 28px rgba(255, 209, 106, 0.28);
   transition: background 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.stripSection button.ctaPillBtn svg {
+  flex-shrink: 0;
 }
 
 .stripSection button.ctaPillBtn:hover {
@@ -240,7 +279,7 @@
   margin: 0;
   font-size: 13px;
   font-weight: 500;
-  color: rgba(255, 249, 240, 0.8);
+  color: rgba(255, 249, 240, 0.86);
 }
 
 /* Reader Section Cream Band on Homepage */

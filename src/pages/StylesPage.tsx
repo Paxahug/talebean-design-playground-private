@@ -245,24 +245,50 @@ export default function StylesPage() {
     <main className={s.page} data-tb-component-id="StylesPage">
       <section className={s.heroBanner}>
         <div className={s.wrap}>
-          <p className={s.kicker}>{t('15 phong cách minh họa TaleBean', '15 TaleBean Illustration Styles')}</p>
-          <h1 className={s.heroTitle}>
-            {t('Mỗi câu chuyện đều có ', 'Every story deserves ')}
-            <em>{t('nét vẽ hợp với riêng con.', 'its own artistic voice.')}</em>
-          </h1>
-          <p className={s.heroLead}>
-            {t(
-              'Từ màu nước trong trẻo, cổ tích kinh điển đến điện ảnh 3D, đất nặn hay cắt giấy thủ công — phụ huynh có thể chọn bất kỳ phong cách nào cho câu chuyện của bé và xem trước ngay trên trình duyệt.',
-              'From luminous watercolor and classic fairytale to cinematic 3D, clay world, and layered cut paper—explore all 15 styles and preview them instantly.'
-            )}
-          </p>
-          <div className={s.heroActions}>
-            <Link href="/create" className={s.goldBtn}>
-              {t('Tạo truyện cho bé', 'Create a storybook')}
-            </Link>
-            <a href="#bo-suu-tap-net-ve" className={s.ghostBtn}>
-              {t('Khám phá 15 phong cách', 'Explore all 15 styles')}
-            </a>
+          <div className={s.heroSplit}>
+            <div className={s.heroCopy}>
+              <p className={s.kicker}>{t('15 phong cách minh họa TaleBean', '15 TaleBean Illustration Styles')}</p>
+              <h1 className={s.heroTitle}>
+                {t('Mỗi câu chuyện đều có ', 'Every story deserves ')}
+                <em>{t('nét vẽ hợp với riêng con.', 'its own artistic voice.')}</em>
+              </h1>
+              <p className={s.heroLead}>
+                {t(
+                  'Từ màu nước trong trẻo, cổ tích kinh điển đến điện ảnh 3D, đất nặn hay cắt giấy thủ công — phụ huynh có thể chọn bất kỳ phong cách nào cho câu chuyện của bé và xem trước ngay trên trình duyệt.',
+                  'From luminous watercolor and classic fairytale to cinematic 3D, clay world, and layered cut paper—explore all 15 styles and preview them instantly.'
+                )}
+              </p>
+              <div className={s.heroActions}>
+                <Link href="/create" className={s.goldBtn}>
+                  {t('Tạo truyện cho bé', 'Create a storybook')}
+                </Link>
+                <a href="#bo-suu-tap-net-ve" className={s.ghostBtn}>
+                  {t('Khám phá 15 phong cách', 'Explore all 15 styles')}
+                </a>
+              </div>
+            </div>
+
+            <div className={s.heroVisualCol} aria-hidden="true">
+              <div className={s.heroStylesCollage}>
+                {(
+                  [
+                    { id: 'soft-watercolor', vi: 'Màu nước trong trẻo', en: 'Soft Watercolor' },
+                    { id: 'cinematic-3d', vi: 'Điện ảnh 3D', en: 'Cinematic 3D' },
+                    { id: 'classic-fairytale', vi: 'Cổ tích kinh điển', en: 'Classic Fairytale' },
+                    { id: 'clay-world', vi: 'Thế giới đất nặn', en: 'Clay World' },
+                  ] as const
+                ).map(item => (
+                  <figure key={item.id} className={s.heroStyleTile}>
+                    <img
+                      src={`/style-previews/${item.id}.webp`}
+                      alt=""
+                      loading="eager"
+                    />
+                    <figcaption>{t(item.vi, item.en)}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>

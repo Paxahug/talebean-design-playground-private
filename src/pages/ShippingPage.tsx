@@ -437,8 +437,8 @@ export default function ShippingPage() {
                   </p>
                   <p style={{ margin: 0, fontSize: 12.5, color: '#6e624c' }}>
                     {t(
-                      'Lưu ý: Dữ liệu tra cứu trên đây chỉ phục vụ trình diễn giao diện trong Design Playground.',
-                      'Note: Tracking records shown here are simulated for the Design Playground preview.'
+                      'Lưu ý: Thông tin đơn hàng trên đây là dữ liệu mẫu minh họa tiến trình giao nhận dự kiến.',
+                      'Note: The order record shown above is sample data illustrating our expected delivery timeline.'
                     )}
                   </p>
                 </div>
@@ -465,8 +465,8 @@ export default function ShippingPage() {
             ) : (
               <p className={s.statusNote}>
                 {t(
-                  `Không tìm thấy mã "${activeCode}" trong dữ liệu mẫu Playground. Vui lòng thử TB-2026-0188, TB-2026-0245 hoặc TB-2026-0312.`,
-                  `No sample order found for "${activeCode}". Try TB-2026-0188, TB-2026-0245, or TB-2026-0312.`
+                  `Không tìm thấy mã "${activeCode}" trong danh sách mã mẫu. Bạn có thể thử TB-2026-0188, TB-2026-0245 hoặc TB-2026-0312 để xem giao diện theo dõi hành trình.`,
+                  `No sample order found for "${activeCode}". Try TB-2026-0188, TB-2026-0245, or TB-2026-0312 to preview the tracking timeline.`
                 )}
               </p>
             )}

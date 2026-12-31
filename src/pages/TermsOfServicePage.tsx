@@ -79,14 +79,14 @@ export default function TermsOfServicePage() {
       ],
     },
     {
-      id: 'pricing-playground',
-      titleVi: '5. Hiển thị giá & Lưu ý về môi trường Design Playground',
-      titleEn: '5. Pricing Display & Design Playground Notice',
+      id: 'pricing-preview',
+      titleVi: '5. Hiển thị giá & Lưu ý về phiên bản xem trước',
+      titleEn: '5. Pricing Display & Preview Notice',
       bodyVi: [
-        'Tất cả mức giá hiển thị (VNĐ) sẽ bao gồm đầy đủ thông tin thuế và phí vận chuyển minh bạch khi mở bán chính thức. Tại môi trường Design Playground hiện tại, mọi gói sách và biểu mẫu đều ở chế độ mô phỏng hiển thị, chưa kết nối thanh toán thật.',
+        'Tất cả mức giá hiển thị (VNĐ) sẽ bao gồm đầy đủ thông tin thuế và phí vận chuyển minh bạch khi mở bán chính thức. Ở phiên bản xem trước giao diện hiện tại, các gói sách và biểu mẫu hoạt động ở chế độ trải nghiệm trước và chưa kết nối thanh toán trực tuyến.',
       ],
       bodyEn: [
-        'When live commerce opens, all VND prices will clearly display applicable taxes and domestic shipping prior to payment. In this Design Playground preview, packages and forms are simulated only with no live payments.',
+        'When live commerce opens, all VND prices will clearly display applicable taxes and domestic shipping prior to payment. In this interface preview, packages and forms are for preview experience only with no live payments connected.',
       ],
     },
     {

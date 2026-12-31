@@ -18,6 +18,7 @@ import {
   CHARACTER_LOOK_MAP,
   STUDIO_DRAFT_KEY,
   loadHomeStudioHandoff,
+  saveHomeStudioHandoff,
   type CharacterLookId,
 } from './homeHandoff';
 import {
@@ -35,6 +36,44 @@ import s from './Commercial116.module.css';
 
 type WizardStep = 1 | 2 | 3 | 4;
 type PackageId = 'hardcover-499' | 'pdf-199';
+type StorySourceId = 'talebean' | 'parent-keep' | 'parent-polish' | 'family-memory';
+
+const STORY_SOURCE_OPTIONS: Array<{
+  id: StorySourceId;
+  titleVi: string;
+  titleEn: string;
+  descVi: string;
+  descEn: string;
+}> = [
+  {
+    id: 'talebean',
+    titleVi: 'TaleBean sáng tác cho con',
+    titleEn: 'TaleBean writes for your child',
+    descVi: 'Chọn thế giới & một gợi ý nhỏ — TaleBean dệt thành câu chuyện trọn vẹn.',
+    descEn: 'Pick a world & a short spark — TaleBean weaves the complete story.',
+  },
+  {
+    id: 'parent-keep',
+    titleVi: 'Giữ nguyên câu chuyện của ba mẹ',
+    titleEn: 'Keep parents’ own story as written',
+    descVi: 'Ba mẹ tự viết sẵn lời kể và giữ nguyên mạch văn riêng của gia đình.',
+    descEn: 'Paste or write your own story text and preserve your family’s exact words.',
+  },
+  {
+    id: 'parent-polish',
+    titleVi: 'Trau chuốt câu chuyện của ba mẹ',
+    titleEn: 'Polish parents’ story gently',
+    descVi: 'Dựa trên cốt truyện ba mẹ kể, trau chuốt lại nhịp câu êm ái cho bé nghe.',
+    descEn: 'Keep your plot while refining the pacing and rhythm for bedtime reading.',
+  },
+  {
+    id: 'family-memory',
+    titleVi: 'Biến kỷ niệm gia đình thành truyện',
+    titleEn: 'Turn a family memory into a story',
+    descVi: 'Từ những mẩu chuyện nhỏ đời thường của cả nhà viết thành chuyến phiêu lưu.',
+    descEn: 'Transform real everyday family moments into an illustrated adventure.',
+  },
+];
 
 const DEFAULT_CHARACTER_TRAITS: CharacterDescriptionTraits = {
   hairStyle: 'Tóc ngắn gọn',
@@ -323,6 +362,8 @@ export default function CommercialPreview116() {
     placeOrThing: '',
     favorite: '',
   });
+  const [storySource, setStorySource] = useState<StorySourceId>('talebean');
+  const [parentStoryText, setParentStoryText] = useState('');
 
   const [showAllStyles, setShowAllStyles] = useState(false);
   const [dedicationOpen, setDedicationOpen] = useState(false);
@@ -511,6 +552,12 @@ export default function CommercialPreview116() {
       } catch {
         // Ignore storage errors
       }
+      saveHomeStudioHandoff({
+        preferredName: next.name,
+        world: next.world,
+        illustrationStyle: next.style,
+        customIdea: next.storyIdea,
+      });
       return next;
     });
     if (confirmedOrder) setConfirmedOrder(false);
@@ -637,6 +684,10 @@ export default function CommercialPreview116() {
   }
 
   const sampleProse = (() => {
+    const trimmedParentStory = parentStoryText.trim();
+    if ((storySource === 'parent-keep' || storySource === 'parent-polish') && trimmedParentStory) {
+      return trimmedParentStory;
+    }
     const customIdea = draft.storyIdea.trim();
     if (lang === 'en') {
       const companionLine = companionNames.length ? ` alongside ${companionNames.join(' and ')}` : '';
@@ -739,17 +790,30 @@ export default function CommercialPreview116() {
           {page === 0 && (
             <div className={s.liveCoverFrame}>
               <img
-                src={`/assets/hybrid-covers/${world.asset}-800.webp`}
+                src={
+                  trimmedIdea
+                    ? '/hero-dobi-universe.webp'
+                    : `/assets/hybrid-covers/${world.asset}-800.webp`
+                }
                 alt={displayTitle}
                 className={s.liveCoverImg}
+                style={trimmedIdea ? { objectPosition: '76% 42%' } : undefined}
                 width={500}
                 height={500}
                 decoding="async"
+                onError={e => {
+                  const img = e.currentTarget;
+                  if (img.dataset.fallbackApplied) return;
+                  img.dataset.fallbackApplied = '1';
+                  img.src = '/assets/hybrid-covers/forest-800.webp';
+                }}
               />
               <div className={s.liveCoverScrim} aria-hidden="true" />
               <div className={s.liveCoverTitleOverlay}>
                 <span className={s.liveCoverKicker}>
-                  {worldText.label} · {selectedStyleText.label}
+                  {trimmedIdea
+                    ? `${t('Thế giới riêng của bé', "Your child's own world")} · ${selectedStyleText.label}`
+                    : `${worldText.label} · ${selectedStyleText.label}`}
                 </span>
                 <strong className={s.liveCoverTitle}>{displayTitle}</strong>
                 <span className={s.liveCoverAuthor}>
@@ -1012,6 +1076,78 @@ export default function CommercialPreview116() {
                   })}
                 </div>
               </div>
+
+              {/* GROUP B: STORY SOURCE — DISTINCT FROM STEP 1 CHARACTER CREATION */}
+              <div className={s.fieldBlock}>
+                <span className={s.fieldLabel}>
+                  {t('Nguồn câu chuyện của con', 'How would you like to shape the story?')}
+                </span>
+                <div
+                  className={s.storySourceGrid}
+                  role="radiogroup"
+                  aria-label={t('Chọn nguồn câu chuyện', 'Choose story source')}
+                >
+                  {STORY_SOURCE_OPTIONS.map(opt => {
+                    const active = storySource === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={active}
+                        className={`${s.storySourceCard} ${active ? s.storySourceCardActive : ''}`}
+                        onClick={() => {
+                          setStorySource(opt.id);
+                          if (opt.id === 'family-memory') {
+                            setDetailsDrawerOpen(true);
+                          }
+                          if (confirmedOrder) setConfirmedOrder(false);
+                        }}
+                      >
+                        <div className={s.storySourceTop}>
+                          <strong>{lang === 'en' ? opt.titleEn : opt.titleVi}</strong>
+                          <span className={s.storySourceCheck} aria-hidden="true">
+                            {active ? '✓' : ''}
+                          </span>
+                        </div>
+                        <span>{lang === 'en' ? opt.descEn : opt.descVi}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {(storySource === 'parent-keep' || storySource === 'parent-polish') && (
+                <div className={s.fieldBlock}>
+                  <div className={s.fieldLabelRow}>
+                    <label htmlFor="tb-parent-story" className={s.fieldLabel}>
+                      {storySource === 'parent-keep'
+                        ? t('Nhập câu chuyện của ba mẹ (giữ nguyên lời kể)', 'Write your story (kept as written)')
+                        : t('Nhập cốt truyện của ba mẹ để TaleBean trau chuốt', 'Share your story draft for TaleBean to polish')}
+                    </label>
+                    <span className={s.optionalHint}>
+                      {t('Bản nháp xem trước', 'Preview draft')}
+                    </span>
+                  </div>
+                  <textarea
+                    id="tb-parent-story"
+                    className={s.studioTextarea}
+                    maxLength={1800}
+                    value={parentStoryText}
+                    onChange={e => setParentStoryText(e.target.value)}
+                    placeholder={t(
+                      `Dán hoặc kể ngắn câu chuyện gia đình bạn muốn dành cho ${cleanName}...`,
+                      `Paste or write the family story you’d love to dedicate to ${cleanName}...`
+                    )}
+                  />
+                  <p className={s.storySourceHint}>
+                    {t(
+                      'Ở bản xem trước này, câu chuyện được hiển thị ngay trên trang sách mẫu của bạn để hình dung trước bố cục.',
+                      'In this preview, your story appears live on the sample spread so you can picture the book layout.'
+                    )}
+                  </p>
+                </div>
+              )}
 
               <div className={s.fieldBlock}>
                 <div className={s.fieldLabelRow}>
@@ -1657,32 +1793,71 @@ export default function CommercialPreview116() {
         </aside>
       </div>
 
-      {/* MOBILE FLOATING PREVIEW BUTTON (Steps 1-3 on < 980px) */}
-      {step < 4 && !mobilePreviewOpen && (
-        <button
-          type="button"
-          className={s.mobilePreviewFab}
-          onClick={() => {
-            setMobilePreviewOpen(true);
-            recordConversion116('preview_viewed', { surface: 'create' });
-          }}
+      {/* MOBILE COMPACT BOTTOM ACTION BAR (< 980px) WITH SAFE-AREA CLEARANCE */}
+      {!mobilePreviewOpen && (
+        <div
+          className={s.mobileActionBar}
+          role="region"
+          aria-label={t('Thao tác nhanh trên di động', 'Mobile quick actions')}
         >
-          <svg
-            width="17"
-            height="17"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.1"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
+          <button
+            type="button"
+            className={s.mobileBarPreviewBtn}
+            onClick={() => {
+              setMobilePreviewOpen(true);
+              recordConversion116('preview_viewed', { surface: 'create' });
+            }}
           >
-            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-          </svg>
-          <span>{t('Xem trước sách', 'Preview book')}</span>
-        </button>
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.1"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+            </svg>
+            <span>{t('Xem trước sách', 'Preview book')}</span>
+          </button>
+
+          {step < 4 ? (
+            <button
+              type="button"
+              className={s.mobileBarNextBtn}
+              onClick={() => {
+                if (step === 1 && characterMode === 'photo' && uploadedPhotoCount > 0 && !photoConsent) {
+                  setNotice(
+                    t(
+                      'Vui lòng tích xác nhận quyền sử dụng ảnh ở Bước 1 trước khi sang Bước 2.',
+                      'Please tick the photo usage confirmation in Step 1 before continuing.'
+                    )
+                  );
+                  return;
+                }
+                setNotice(null);
+                goToStep((step + 1) as WizardStep);
+              }}
+            >
+              <span>{t(`Tiếp tục (${step}/4) →`, `Next (${step}/4) →`)}</span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              className={s.mobileBarNextBtn}
+              onClick={() => {
+                recordConversion116('preview_viewed', { surface: 'create' });
+                setConfirmedOrder(true);
+              }}
+            >
+              <span>{t('Xác nhận bản thảo ✓', 'Confirm draft ✓')}</span>
+            </button>
+          )}
+        </div>
       )}
 
       {/* MOBILE PREVIEW SHEET */}

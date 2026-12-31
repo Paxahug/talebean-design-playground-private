@@ -13,14 +13,26 @@
 /* ===== KHỐI 1 — HERO + SINGLE SAMPLE PLAYER ===== */
 .heroBand {
   position: relative;
-  padding: clamp(52px, 6.5vw, 84px) 0 clamp(58px, 7vw, 88px);
+  padding: clamp(52px, 6.5vw, 84px) 0 clamp(70px, 8vw, 102px);
   background:
     radial-gradient(ellipse 72% 48% at 50% 0%, rgba(255, 209, 106, 0.14), transparent 65%),
     radial-gradient(circle at 14% 28%, rgba(244, 211, 138, 0.08), transparent 28%),
     radial-gradient(circle at 88% 22%, rgba(244, 211, 138, 0.08), transparent 26%),
-    linear-gradient(180deg, #0b1026 0%, #171b46 100%);
+    linear-gradient(180deg, #0b1026 0%, #151b42 78%, #1a214d 100%);
   color: #fff9f0;
-  border-bottom: 1px solid rgba(244, 211, 138, 0.18);
+  overflow: hidden;
+}
+
+.heroBand::after {
+  content: '';
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: -1px;
+  height: 28px;
+  background: #fff9f0;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  pointer-events: none;
 }
 
 .heroHeader {
@@ -41,6 +53,7 @@
   letter-spacing: 0.01em;
 }
 
+.page .heroBand h1.heroTitle,
 .heroTitle {
   margin: 0;
   font-family: 'Lora Variable', Georgia, serif;
@@ -52,12 +65,13 @@
   text-wrap: balance;
 }
 
+.page .heroBand p.heroLead,
 .heroLead {
   margin: 0;
   max-width: 62ch;
   font-size: clamp(15.5px, 1.45vw, 17.5px);
   line-height: 1.72;
-  color: rgba(255, 249, 240, 0.88);
+  color: rgba(255, 249, 240, 0.92);
 }
 
 .heroActions {

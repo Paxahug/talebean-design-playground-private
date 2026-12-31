@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from '@/adapters/router';
 import { useLanguage } from '@/i18n/LanguageContext';
 import type { CharacterLookId } from './homeHandoff';
 import { CHARACTER_LOOK_MAP } from './homeHandoff';
@@ -234,6 +235,7 @@ export function CharacterStep1({
   const [privacyExpanded, setPrivacyExpanded] = useState(false);
   const [companionsOpen, setCompanionsOpen] = useState(companions.length > 0);
   const [consentPrompt, setConsentPrompt] = useState(false);
+  const [noPhotoPrompt, setNoPhotoPrompt] = useState(false);
 
   const hasAnyPhoto = Boolean(photos.primary || photos.extra1 || photos.extra2);
   const uploadedCount = [photos.primary, photos.extra1, photos.extra2].filter(Boolean).length;
@@ -244,16 +246,22 @@ export function CharacterStep1({
   ) {
     const file = e.target.files?.[0];
     if (!file) return;
+    setNoPhotoPrompt(false);
     onSelectPhoto(slot, file);
     e.target.value = '';
   }
 
   function handleStepContinue() {
+    if (mode === 'photo' && !hasAnyPhoto && !noPhotoPrompt) {
+      setNoPhotoPrompt(true);
+      return;
+    }
     if (mode === 'photo' && hasAnyPhoto && !photoConsent) {
       setConsentPrompt(true);
       return;
     }
     setConsentPrompt(false);
+    setNoPhotoPrompt(false);
     onContinue();
   }
 
@@ -268,8 +276,8 @@ export function CharacterStep1({
             </h2>
             <p>
               {t(
-                'Bắt đầu từ tên gọi thân thương và gương mặt của con để mỗi trang sách đều là thế giới bé nhận ra chính mình.',
-                'Start with their cherished name and likeness so your child lights up recognizing themselves on every page.'
+                'Để nhân vật mang những nét thân quen của con — bắt đầu từ tên gọi thân thương và ảnh hoặc vài dòng mô tả về bé.',
+                'So the character carries your child’s familiar warmth — start with their name and a photo or quick description.'
               )}
             </p>
           </div>
@@ -342,7 +350,10 @@ export function CharacterStep1({
             className={`${s.modeChoiceCard} ${s.modeChoicePrimary} ${
               mode === 'photo' ? s.modeChoiceActive : ''
             }`}
-            onClick={() => onChangeMode('photo')}
+            onClick={() => {
+              onChangeMode('photo');
+              setNoPhotoPrompt(false);
+            }}
           >
             <div className={s.modeChoiceTop}>
               <span className={s.recommendedBadge}>
@@ -353,7 +364,7 @@ export function CharacterStep1({
               </span>
             </div>
             <strong className={s.modeChoiceTitle}>
-              {t('Tạo nhân vật từ ảnh của bé', "Create character from your child's photo")}
+              {t('Tải ảnh của bé', "Upload your child's photo")}
             </strong>
             <span className={s.modeChoiceSubtitle}>
               {t(
@@ -371,7 +382,10 @@ export function CharacterStep1({
             className={`${s.modeChoiceCard} ${
               mode === 'describe' ? s.modeChoiceActive : ''
             }`}
-            onClick={() => onChangeMode('describe')}
+            onClick={() => {
+              onChangeMode('describe');
+              setNoPhotoPrompt(false);
+            }}
           >
             <div className={s.modeChoiceTop}>
               <span className={s.altBadge}>
@@ -387,7 +401,7 @@ export function CharacterStep1({
               </span>
             </div>
             <strong className={s.modeChoiceTitle}>
-              {t('Tạo nhân vật bằng mô tả', 'Create character by description')}
+              {t('Mô tả bé bằng từ ngữ', 'Describe your child in words')}
             </strong>
             <span className={s.modeChoiceSubtitle}>
               {t(
@@ -519,9 +533,12 @@ export function CharacterStep1({
                   </svg>
                   <span>
                     {t(
-                      'Ảnh của bé chỉ dùng để vẽ nhân vật cho riêng gia đình bạn và luôn được giữ riêng tư tuyệt đối.',
-                      "Your child's photo is only used to illustrate your family's book and always stays strictly private."
+                      'Ảnh của bé chỉ dùng để vẽ nhân vật cho cuốn sách của gia đình bạn. ',
+                      "Your child's photo is only used to illustrate your family's book. "
                     )}
+                    <Link href="/privacy-policy" className={s.privacyInlineLink}>
+                      {t('Xem Chính sách riêng tư', 'Read Privacy Policy')}
+                    </Link>
                   </span>
                 </p>
 
@@ -1000,6 +1017,40 @@ export function CharacterStep1({
           </div>
         )}
       </div>
+
+      {/* Gentle non-blocking guidance when continuing without a photo */}
+      {noPhotoPrompt && mode === 'photo' && !hasAnyPhoto && (
+        <div className={s.noPhotoNotice} role="status">
+          <p>
+            {t(
+              'Bạn chưa tải ảnh của bé lên — bạn có thể chuyển sang mô tả bé bằng từ ngữ hoặc tiếp tục xem trước Bước 2 ngay.',
+              'You haven’t added a photo yet — you can switch to describing your child in words or continue previewing Step 2 right away.'
+            )}
+          </p>
+          <div className={s.noPhotoActions}>
+            <button
+              type="button"
+              className={s.noPhotoSwitchBtn}
+              onClick={() => {
+                setNoPhotoPrompt(false);
+                onChangeMode('describe');
+              }}
+            >
+              {t('Mô tả bé bằng từ ngữ', 'Describe in words')}
+            </button>
+            <button
+              type="button"
+              className={s.noPhotoContinueBtn}
+              onClick={() => {
+                setNoPhotoPrompt(false);
+                onContinue();
+              }}
+            >
+              {t('Vẫn tiếp tục sang Bước 2 →', 'Continue to Step 2 anyway →')}
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Step Navigation */}
       <div className={s.wizardNavBar}>
