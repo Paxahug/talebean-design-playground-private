@@ -1,4 +1,5 @@
-import { PlaygroundRouterProvider, usePathname } from '@/adapters/router';
+import { useEffect } from 'react';
+import { PlaygroundRouterProvider, navigatePlayground, usePathname } from '@/adapters/router';
 import { MotionProvider } from '@/motion/primitives';
 import { LanguageProvider, useLanguage } from '@/i18n/LanguageContext';
 import { JourneyHeader } from '@/components/sky/JourneyHeader';
@@ -6,7 +7,6 @@ import { SiteFooter } from '@/components/SiteFooter';
 import HybridHome from '@/components/hybrid/HybridHome';
 import CreatePage from '@/pages/CreatePage';
 import AboutPage from '@/pages/AboutPage';
-import AnimationPlaygroundPage from '@/pages/AnimationPlaygroundPage';
 import StoriesPage from '@/pages/StoriesPage';
 import StylesPage from '@/pages/StylesPage';
 import HowItWorksPage from '@/pages/HowItWorksPage';
@@ -33,6 +33,13 @@ function normalizePath(raw: string): string {
 
 function PlaygroundRoutes() {
   const pathname = normalizePath(usePathname());
+
+  useEffect(() => {
+    if (pathname === '/animation-playground') {
+      navigatePlayground('/');
+    }
+  }, [pathname]);
+
   if (pathname === '/create') return <CreatePage />;
   if (pathname === '/stories') return <StoriesPage />;
   if (pathname === '/styles') return <StylesPage />;
@@ -50,7 +57,6 @@ function PlaygroundRoutes() {
   if (pathname === '/about' || pathname === '/about-us') return <AboutPage />;
   if (pathname === '/blog') return <BlogPage />;
   if (pathname === '/video') return <VideoPage />;
-  if (pathname === '/animation-playground') return <AnimationPlaygroundPage />;
   return <HybridHome />;
 }
 

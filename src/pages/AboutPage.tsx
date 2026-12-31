@@ -131,8 +131,8 @@ export default function AboutPage() {
                 </li>
                 <li>
                   {t(
-                    'In màu khổ vuông 20 × 20 cm (ruột giấy C150, bìa C300 cán mờ), đóng gói bảo vệ và giao tận tay gia đình tại Việt Nam.',
-                    'Print the 20 × 20 cm square book (C150 pages, matte C300 cover), protectively box it, and deliver across Vietnam.'
+                    'In màu khổ vuông 20 × 20 cm dự kiến, đóng gói bảo vệ và giao tận tay gia đình tại Việt Nam.',
+                    'Print the planned 20 × 20 cm square book, protectively box it, and deliver across Vietnam.'
                   )}
                 </li>
               </ol>

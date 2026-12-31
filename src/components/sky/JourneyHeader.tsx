@@ -403,6 +403,12 @@ export function JourneyHeader() {
               <button type="submit" className={styles.modalSubmit}>
                 {t('Tiếp tục với email', 'Continue with email')}
               </button>
+              <p style={{ margin: 0, fontSize: 12.5, lineHeight: 1.5, color: '#5b637c' }}>
+                {t(
+                  'Chế độ xem trước giao diện — chức năng đăng nhập chưa kết nối máy chủ và không gửi dữ liệu ra ngoài.',
+                  'Interface preview mode — sign-in is not connected to a server and does not transmit your email.'
+                )}
+              </p>
             </form>
             {loginStatus && (
               <p className={styles.modalFeedback} role="status">

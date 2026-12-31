@@ -397,6 +397,12 @@ export default function ShippingPage() {
                 {t('Tra cứu đơn hàng', 'Track order')}
               </button>
             </form>
+            <p style={{ margin: '10px 0 14px', fontSize: 12.5, lineHeight: 1.55, color: '#5b637c' }}>
+              {t(
+                'Lưu ý: Tính năng tra cứu đang ở chế độ xem trước giao diện với dữ liệu mẫu cục bộ, chưa kết nối hệ thống đơn hàng thật.',
+                'Note: Order tracking is currently in interface preview mode using local sample data and is not connected to live order servers.'
+              )}
+            </p>
 
             <div className={s.demoChips}>
               <span>{t('Mã mẫu dùng thử:', 'Sample demo codes:')}</span>

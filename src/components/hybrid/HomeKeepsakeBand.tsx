@@ -233,7 +233,7 @@ export function HomeGiftValueSection({
               {activeDetail === 'interior' && (
                 <img
                   src={manifestoOpenBook}
-                  alt={t('Cận cảnh trang ruột giấy C150 in màu ấm áp', 'Close-up of printed warm C150 interior spreads')}
+                  alt={t('Cận cảnh trang ruột sách in màu ấm áp', 'Close-up of printed warm interior spreads')}
                   className={s.closeupImg}
                   loading="lazy"
                   referrerPolicy="no-referrer"

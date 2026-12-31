@@ -41,8 +41,8 @@ export default function ContactPage() {
           </h1>
           <p className={e.heroLead}>
             {t(
-              'Cần chỉnh lại câu chữ tiếng Việt, hỏi lịch giao kịp ngày sinh nhật của bé hay đặt sách theo lớp học? Hãy gửi tin nhắn cho chúng tôi — TaleBean phản hồi trong vòng 24 giờ làm việc.',
-              'Need help polishing a dedication, checking a birthday delivery date, or ordering classroom sets? Send us a note—we typically reply within one business day.'
+              'Cần chỉnh lại câu chữ tiếng Việt, hỏi lịch giao dự kiến cho dịp sinh nhật của bé hay đặt sách theo lớp học? Biểu mẫu bên dưới đang ở chế độ xem trước giao diện cho giai đoạn thử nghiệm.',
+              'Need help polishing a dedication, checking planned birthday delivery timelines, or asking about classroom sets? The form below is currently in interface preview mode for pre-launch testing.'
             )}
           </p>
         </div>
@@ -164,6 +164,12 @@ export default function ContactPage() {
                   <button type="submit" className={e.goldBtn}>
                     {t('Gửi tin nhắn cho TaleBean', 'Send message')}
                   </button>
+                  <p style={{ margin: 0, fontSize: 12.5, lineHeight: 1.55, color: '#5b637c' }}>
+                    {t(
+                      'Lưu ý: Biểu mẫu đang ở chế độ xem trước giao diện — thông tin bạn nhập chỉ hiển thị cục bộ trên trình duyệt, chưa gửi dữ liệu ra máy chủ.',
+                      'Note: This form is in interface preview mode — your message stays locally in your browser and is not sent to a server.'
+                    )}
+                  </p>
                 </form>
               )}
             </div>
@@ -179,12 +185,10 @@ export default function ContactPage() {
                   <br />
                   <strong>{t('Địa chỉ:', 'Location:')}</strong> {SITE_CONFIG.address}
                   <br />
-                  <strong>Email:</strong> {SITE_CONFIG.supportEmail}
+                  <strong>Email:</strong> {SITE_CONFIG.supportEmail}{' '}
+                  <em>{t('(kênh giữ chỗ thử nghiệm)', '(preview placeholder)')}</em>
                   <br />
                   <strong>{t('Hotline:', 'Phone:')}</strong> {SITE_CONFIG.phoneDisplay}
-                  <br />
-                  <strong>{t('Giờ làm việc:', 'Support hours:')}</strong>{' '}
-                  {t('Thứ 2 – Thứ 7 · 08:30 – 18:00 (GMT+7)', 'Mon – Sat · 08:30 – 18:00 (ICT / GMT+7)')}
                 </p>
               </div>
 

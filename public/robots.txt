@@ -1,0 +1,9 @@
+# PRELAUNCH_ONLY — Remove or update when PO approves public launch.
+# Intentionally does NOT use "Disallow: /" so search crawlers can fetch pages
+# and read <meta name="robots" content="noindex, nofollow" /> across all routes.
+# Note: Hosting (e.g., Cloud Run / reverse proxy) may additionally configure
+# HTTP header "X-Robots-Tag: noindex, nofollow" separately.
+# Important: noindex does not replace authentication.
+
+User-agent: *
+Allow: /

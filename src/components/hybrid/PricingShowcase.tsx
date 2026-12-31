@@ -133,13 +133,13 @@ const PRICING_CARDS: PricingCardConfig[] = [
     descVi: 'Cuốn sách in màu ấm áp để con ôm đi ngủ và cả nhà lưu giữ nhiều năm.',
     descEn: 'A warm printed keepsake for bedtime hugs and years on the family shelf.',
     featuresVi: [
-      '01 cuốn sách in màu 24 trang 20 × 20 cm (giấy C150 mịn, bìa C300 cán mờ)',
+      '01 cuốn sách in màu 24 trang khổ vuông 20 × 20 cm dự kiến (bìa cứng bền đẹp)',
       'Tặng kèm trọn bộ Sách PDF (bản dọc + ngang) đọc ngay trên mọi thiết bị',
       'Cá nhân hóa sâu từ ảnh bé, kỷ niệm gia đình & trang lời nhắn ba mẹ gửi con',
       'Ba mẹ đọc và duyệt toàn bộ câu chuyện trước khi đưa đi in',
     ],
     featuresEn: [
-      '01 full-color 24-page 20 × 20 cm printed book (smooth C150 pages, matte C300 cover)',
+      '01 planned 24-page full-color 20 × 20 cm square printed hardcover book',
       'Includes the complete Digital PDF (portrait + landscape) for every device',
       'Deeply personalized from your child’s photo, family moments & dedication page',
       'Parents read and approve every single page before printing begins',
@@ -322,8 +322,8 @@ export function PricingShowcase({
             </h4>
             <p className={s.addonDesc}>
               {t(
-                'Thêm 01 cuốn 20 × 20 cm (C150/C300) giống hệt bản chính để gửi tặng ông bà.',
-                'Add 01 matching 20 × 20 cm printed book (C150/C300) to gift grandparents.'
+                'Thêm 01 cuốn khổ vuông 20 × 20 cm giống hệt bản chính để gửi tặng ông bà.',
+                'Add 01 matching 20 × 20 cm printed book to gift grandparents.'
               )}
             </p>
           </div>

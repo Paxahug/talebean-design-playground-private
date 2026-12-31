@@ -295,9 +295,9 @@ const PKG_DISPLAY: Record<
     nameVi: 'Bản Kỷ Vật (Sách in + PDF)',
     nameEn: 'Keepsake Edition (Print + PDF)',
     summaryVi:
-      'Sách in màu 24 trang khổ vuông 20 × 20 cm (ruột giấy C150, bìa C300 cán mờ), tặng kèm trọn bộ PDF đọc ngay.',
+      'Sách in màu 24 trang khổ vuông 20 × 20 cm dự kiến, tặng kèm trọn bộ PDF đọc ngay.',
     summaryEn:
-      '24-page full-color 20 × 20 cm printed book (C150 pages, matte C300 cover), bundled with digital PDF.',
+      'Planned 24-page full-color 20 × 20 cm printed book, bundled with digital PDF.',
     featured: true,
   },
   'extra-copy-300': {
@@ -306,9 +306,9 @@ const PKG_DISPLAY: Record<
     nameVi: 'Bản in thêm cùng nội dung',
     nameEn: 'Extra Printed Copy',
     summaryVi:
-      'Thêm 01 cuốn sách in 20 × 20 cm (C150/C300) giống hệt bản chính để gửi tặng ông bà nội ngoại hoặc người thân.',
+      'Thêm 01 cuốn sách in khổ vuông 20 × 20 cm giống hệt bản chính để gửi tặng ông bà nội ngoại hoặc người thân.',
     summaryEn:
-      'Add 01 matching 20 × 20 cm printed copy (C150/C300) of the same story for grandparents or loved ones.',
+      'Add 01 matching 20 × 20 cm printed copy of the same story for grandparents or loved ones.',
   },
 };
 
@@ -1665,8 +1665,8 @@ export default function CommercialPreview116() {
                       </strong>
                       <span>
                         {t(
-                          'Khổ vuông 20 × 20 cm (C150/C300) giống hệt bản chính, giao cùng một đơn hàng.',
-                          'Identical 20 × 20 cm printed book (C150/C300) shipped together.'
+                          'Khổ vuông 20 × 20 cm giống hệt bản chính, giao cùng một đơn hàng khi mở bán.',
+                          'Identical 20 × 20 cm printed book shipped together once live ordering opens.'
                         )}
                       </span>
                     </div>
@@ -1680,14 +1680,14 @@ export default function CommercialPreview116() {
                 <div className={s.confirmPriceRow}>
                   <div>
                     <span className={s.confirmPriceLabel}>
-                      {t('Tổng ước tính gói đã chọn', 'Estimated package total')}
+                      {t('Tổng ước tính tham khảo (chưa thanh toán)', 'Estimated reference total (no payment)')}
                     </span>
                     <strong className={s.confirmPriceValue}>{formatVnd(totalPriceVnd)}</strong>
                   </div>
                   <span className={s.confirmGuarantee}>
                     {t(
-                      'Bạn duyệt trọn nhân vật & nội dung trước khi in',
-                      'You approve every character & page before printing'
+                      'Bản xem trước cục bộ — chưa tạo đơn hàng thật, chưa đặt in và chưa thu phí',
+                      'Local browser preview — no real order, printing, or payment is created'
                     )}
                   </span>
                 </div>
@@ -1703,8 +1703,8 @@ export default function CommercialPreview116() {
                   >
                     <span>
                       {t(
-                        'Xác nhận bản thảo & Lưu đơn xem trước',
-                        'Confirm draft & save preview order'
+                        'Lưu bản xem trước trên trình duyệt',
+                        'Save local preview in browser'
                       )}
                     </span>
                     <span aria-hidden="true">→</span>
@@ -1718,8 +1718,8 @@ export default function CommercialPreview116() {
                       recordConversion116('draft_saved', { surface: 'create' });
                       setNotice(
                         t(
-                          'Đã lưu bản nháp cuốn sách ngay trên trình duyệt của bạn.',
-                          'Your storybook draft has been saved locally in this browser.'
+                          'Đã lưu bản nháp xem trước ngay trên trình duyệt của bạn (chưa gửi dữ liệu ra máy chủ).',
+                          'Your preview draft has been saved locally in this browser (no data sent to a server).'
                         )
                       );
                     }}
@@ -1738,20 +1738,20 @@ export default function CommercialPreview116() {
                   <div className={s.confirmationBody}>
                     <h3>
                       {t(
-                        `Bản thảo cuốn sách của ${cleanName} đã sẵn sàng!`,
-                        `${cleanName}'s storybook draft is ready!`
+                        `Đã lưu bản xem trước cho ${cleanName} trên trình duyệt`,
+                        `Local preview saved for ${cleanName} in this browser`
                       )}
                     </h3>
                     <p>
                       {t(
-                        `Tên bìa: “${displayTitle}” · Phong cách ${selectedStyleText.label} · Gói đã chọn: ${
+                        `Đây là bản xem trước thử nghiệm cục bộ — chưa tạo đơn hàng thật, chưa chuyển xuống xưởng in và chưa phát sinh thanh toán. Tên bìa: “${displayTitle}” · Phong cách ${selectedStyleText.label} · Gói tham khảo: ${
                           selectedPackage === 'pdf-199'
                             ? 'Gói Ebook PDF'
                             : extraCopy
                               ? 'Sách In Bìa Cứng + PDF + 1 bản tặng ông bà'
                               : 'Sách In Bìa Cứng + PDF'
                         } (${formatVnd(totalPriceVnd)}).`,
-                        `Cover: “${displayTitle}” · ${selectedStyleText.label} · Edition: ${
+                        `This is a local preview only — no real order has been placed, no book is sent to print, and no payment is charged. Cover: “${displayTitle}” · ${selectedStyleText.label} · Reference edition: ${
                           selectedPackage === 'pdf-199'
                             ? 'Digital Ebook PDF'
                             : extraCopy
@@ -1762,10 +1762,10 @@ export default function CommercialPreview116() {
                     </p>
                     <div className={s.confirmationLinks}>
                       <Link href="/shipping" className={s.confirmationLinkPrimary}>
-                        {t('Ước tính phí giao hàng nội địa →', 'Estimate domestic shipping →')}
+                        {t('Xem ước tính giao hàng tham khảo →', 'View reference shipping estimate →')}
                       </Link>
                       <Link href="/the-book" className={s.confirmationLinkSecondary}>
-                        {t('Xem quy cách sách in 20 × 20 cm', 'View 20 × 20 cm print specs')}
+                        {t('Xem thông tin cuốn sách 20 × 20 cm', 'View 20 × 20 cm book overview')}
                       </Link>
                     </div>
                   </div>
@@ -1854,7 +1854,7 @@ export default function CommercialPreview116() {
                 setConfirmedOrder(true);
               }}
             >
-              <span>{t('Xác nhận bản thảo ✓', 'Confirm draft ✓')}</span>
+              <span>{t('Lưu bản xem trước ✓', 'Save local preview ✓')}</span>
             </button>
           )}
         </div>
