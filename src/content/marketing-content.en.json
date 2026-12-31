@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "1.0.0",
+  "locale": "en-US",
+  "editableScope": "marketing-copy-only",
+  "lastExportedFromCommit": "6dca6113db3517a9bec70162b7dfd4019aa48365",
+  "entries": {
+    "home.hero.kicker": "Your child's childhood in every page",
+    "home.hero.title": "Give your child a magical world made only for them.",
+    "home.hero.titleLine1": "Give your child",
+    "home.hero.titleLine2": "a magical world",
+    "home.hero.titleAccent": "that is uniquely theirs.",
+    "home.hero.subtitle": "Turn your child's photo, name, and story into their own picture book — digital PDF or printed hardcover, reviewed by parents before printing.",
+    "home.hero.cta": "Create a storybook",
+    "home.hero.secondaryCta": "Browse sample books",
+    "home.hero.trustNote": "From 199,000đ · 24 pages · 20 × 20 cm square · Free preview",
+
+    "home.likeness.stepsKicker": "A calm 3-step process",
+    "home.likeness.stepsTitle": "Three gentle steps, reviewed by parents at every stage.",
+    "home.likeness.stepsSubtitle": "No writing or design skills needed — parents always read and approve the full book before printing.",
+    "home.likeness.step1Title": "Tell us about them & add a photo",
+    "home.likeness.step1Body": "Share one clear photo of your child (or choose appearance traits), along with their name, age, and favorite world.",
+    "home.likeness.step2Title": "Approve the story & art style",
+    "home.likeness.step2Body": "Pick an illustration style that fits. Read, edit, and approve every page before we finalize the artwork.",
+    "home.likeness.step3Title": "Receive digital PDF or hardcover",
+    "home.likeness.step3Body": "Add a personal family dedication and receive a digital PDF for tonight or a 20 × 20 cm heirloom hardcover.",
+    "home.likeness.title": "The character actually looks like them",
+    "home.likeness.description": "From your child's real photo to a consistent illustrated hero across every spread — in soft watercolor, cut paper, or artistic gouache.",
+    "home.likeness.disclaimer": "Directional sample illustrations shown — not real customer photos.",
+    "home.likeness.cta": "Try creating your child's character",
+
+    "home.worlds.kicker": "Start your child's story",
+    "home.worlds.title": "Choose a suggested world — or imagine your child's own",
+    "home.worlds.subtitle": "From dinosaurs and fire trucks to the family puppy: everything they love can become their story.",
+    "home.worlds.nameLabel": "Your child's name or nickname",
+    "home.worlds.namePlaceholder": "e.g., Minh Khoi",
+    "home.worlds.ctaPrefix": "Create a book for",
+    "home.worlds.honestyNote": "Directional sample cover — illustrations looking just like your child are crafted after you approve the full story draft.",
+
+    "home.shelf.kicker": "Adventure library",
+    "home.shelf.title": "Four worlds. Endless ways to shine.",
+    "home.shelf.subtitle": "Explore Tina's sample adventures and pick the world your child will love most.",
+
+    "home.samples.kicker": "Flip through sample spreads",
+    "home.samples.heading": "Preview our 20 × 20 cm picture book spreads",
+    "home.samples.subtitle": "See the double-page layout, legible typography, and gentle storytelling cadence before you begin.",
+
+    "home.styles.kicker": "Illustration styles",
+    "home.styles.heading": "Choose the art style that fits their story",
+    "home.styles.subtitle": "Explore 15 distinctive art mediums—from airy watercolor and cut paper to cinematic 3D—to match the warmth of your child's story.",
+
+    "home.trust.heading": "Complete privacy for your child's photos",
+    "home.trust.description": "Your child's photos are used solely to illustrate your family's book and remain strictly private. Parents always review and approve the character and full story before printing.",
+
+    "home.packages.heading": "20 × 20 cm Print Craft & Transparent Pricing",
+    "home.packages.subtitle": "24-page full-color 20 × 20 cm square book (smooth C150 pages, matte-laminated C300 cover resistant to fingerprints) — parents always review the complete book before printing.",
+
+    "home.faq.heading": "Frequently Asked Questions",
+    "home.faq.items": [
+      {
+        "id": "faq-sample-vs-final",
+        "question": "Do the sample spreads look exactly like my child?",
+        "answer": "No. Directional sample illustrations are separate from your child's personalized final illustrations, which are crafted only after parents review and approve the story text."
+      },
+      {
+        "id": "faq-preview-no-photo",
+        "question": "Do I need to upload a real photo just to try the preview?",
+        "answer": "No real photo is needed to explore sample covers, customize names, and flip through preview pages."
+      },
+      {
+        "id": "faq-review-before-print",
+        "question": "Can parents review and edit the story before printing?",
+        "answer": "Yes. Parents always read, edit, and approve the full text before moving to final illustration and print sign-off."
+      },
+      {
+        "id": "faq-gift-fields",
+        "question": "Can I include a personal family dedication page?",
+        "answer": "Yes. You can customize up to 6 optional dedication fields including giver, relationship, occasion, date, personal message, and signature."
+      }
+    ],
+
+    "create.heading": "Preview a storybook starring your child",
+    "create.subtitle": "Enter your child's name, upload a photo or describe their look to preview their own storybook — completely free before ordering.",
+    "create.ageLabel": "Child's age group",
+    "create.worldLabel": "Adventure world",
+    "create.styleLabel": "Illustration style",
+    "create.saveDraftCta": "Save preview draft",
+
+    "gift.heading": "Personal family dedication (all fields optional)",
+    "gift.dedication": "May you always keep a warm heart, curious eyes, and the joy of discovering wonder every single day.",
+    "gift.defaultGiver": "Mom & Dad",
+    "gift.defaultRelation": "Your loving parents",
+    "gift.defaultOccasion": "5th Birthday",
+    "gift.defaultSignature": "With all our love — Your family",
+
+    "about.kicker": "ABOUT TALEBEAN",
+    "about.title": "A story for the whole family to keep forever",
+    "about.story": "TaleBean is a personalized children's picture-book studio in Vietnam, helping families preserve childhood memories through familiar names, magical worlds, and heartfelt dedications.",
+    "about.processHeading": "How TaleBean brings a book to life",
+    "about.editorialHeading": "Editorial & illustration craft standards",
+    "about.aiTransparencyHeading": "Human oversight & AI transparency",
+    "about.privacyHeading": "Our family privacy commitment",
+
+    "animationPlayground.title": "TaleBean Animation Playground",
+    "animationPlayground.subtitle": "Standalone lab featuring 9 gentle storybook motion studies, respecting prefers-reduced-motion and mobile performance."
+  }
+}

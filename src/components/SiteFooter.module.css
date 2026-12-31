@@ -1,15 +1,186 @@
-.block1 { margin-top: 48px; border-top: 1px solid var(--line, #ded2c6); background: #f7efe3; color: var(--ink, #3c303b); padding: 28px 20px 36px; }
-.block2 { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; align-items: start; font-size: 13.5px; line-height: 1.6; }
-.block3 { display: grid; gap: 6px; }
-.block4 { font-family: var(--serif); font-size: 16px; color: var(--plum, #644356); }
-.block5 { color: var(--muted, #685d65); }
-.block6 { color: var(--muted, #685d65); }
-.block7 { display: grid; gap: 6px; }
-.block8 { font-size: 14px; }
-.block9 { color: var(--plum, #644356); font-weight: 600; }
-.block10 { color: var(--plum, #644356); font-weight: 600; }
-.block11 { display: grid; gap: 6px; }
-.block12 { font-size: 14px; }
-.block13 { color: var(--plum, #644356); font-weight: 600; }
-.block14 { color: var(--plum, #644356); font-weight: 600; }
-.block15 { color: var(--muted, #685d65); }
+footer.footer[data-tb-component-id='SiteFooter'] {
+  background: #f5f1e8;
+  color: #171b46;
+  border-top: 1px solid #e4dccd;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  padding: clamp(48px, 6vw, 76px) 0 32px;
+}
+
+.footer * {
+  box-sizing: border-box;
+}
+
+.wrap {
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  padding-inline: clamp(18px, 3.5vw, 40px);
+}
+
+.topGrid {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.45fr) repeat(3, minmax(150px, 1fr));
+  gap: clamp(28px, 4vw, 52px);
+  align-items: start;
+}
+
+.topGridWithGifts {
+  grid-template-columns: minmax(220px, 1.4fr) repeat(4, minmax(140px, 1fr));
+}
+
+.brandCol {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 300px;
+}
+
+.brandLink {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+}
+
+.brandLink img {
+  display: block;
+  width: 118px;
+  height: auto;
+  object-fit: contain;
+}
+
+.brandTagline {
+  margin: -6px 0 2px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  line-height: 1.45;
+  color: #7a5f2d;
+}
+
+.brandDesc {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: #4f566e;
+}
+
+.playgroundTag {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #7a7262;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.colTitle {
+  margin: 0 0 6px;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #171b46;
+}
+
+.linkList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+footer.footer .linkList a {
+  font-size: 14px;
+  line-height: 1.45;
+  color: #4a526c;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+footer.footer .linkList a:hover {
+  color: #171b46;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.bottomBar {
+  margin-top: clamp(36px, 5vw, 56px);
+  padding-top: 22px;
+  border-top: 1px solid #e1d8c8;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  font-size: 13px;
+  color: #5c637a;
+}
+
+footer.footer .bottomBar span {
+  color: #5c637a;
+}
+
+.bottomLegal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+footer.footer .bottomLegal a {
+  color: #4a526c;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+footer.footer .bottomLegal a:hover {
+  color: #171b46;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 960px) {
+  .topGrid,
+  .topGridWithGifts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
+  }
+  .brandCol {
+    grid-column: 1 / -1;
+    max-width: 46ch;
+  }
+}
+
+@media (max-width: 640px) {
+  .linkList {
+    gap: 2px;
+  }
+  footer.footer .linkList a,
+  footer.footer .bottomLegal a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding-block: 6px;
+  }
+  .bottomLegal {
+    gap: 4px 18px;
+  }
+}
+
+@media (max-width: 540px) {
+  .topGrid,
+  .topGridWithGifts {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .bottomBar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

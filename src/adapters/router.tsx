@@ -50,7 +50,7 @@ export function PlaygroundRouterProvider({ children }: { children: React.ReactNo
       const id = nextHash.slice(1);
       window.setTimeout(() => {
         document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-      }, 40);
+      }, 80);
     } else {
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     }

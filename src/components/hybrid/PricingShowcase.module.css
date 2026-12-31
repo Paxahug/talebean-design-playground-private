@@ -1,0 +1,431 @@
+/* TaleBean Vertical Dark Pricing Showcase (Midnight Navy #171B46, Warm Gold #FFD16A, Paper Cream #FFF9F0, Lora headings & prices) */
+
+.pricingWrapper {
+  width: 100%;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #FFF9F0;
+}
+
+.pricingWrapper * {
+  box-sizing: border-box;
+}
+
+.headerBlock {
+  text-align: center;
+  max-width: 880px;
+  margin: 0 auto 28px;
+}
+
+.headerKicker {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #8A6120;
+}
+
+.headerBlock h2 {
+  margin: 0 0 12px;
+  font-family: 'Lora Variable', Georgia, serif;
+  font-size: clamp(28px, 3.4vw, 40px);
+  font-weight: 500;
+  line-height: 1.22;
+  color: #171B46;
+  text-wrap: balance;
+}
+
+.headerSubtitle {
+  margin: 0 auto;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: #464e66;
+  max-width: none;
+}
+
+/* 2-Column Structured Vertical Cards */
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 2.6vw, 28px);
+  align-items: stretch;
+}
+
+.priceCard {
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #151942 0%, #171B46 100%);
+  border: 1px solid rgba(255, 249, 240, 0.14);
+  box-shadow: 0 22px 46px rgba(11, 16, 38, 0.22);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.priceCard:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 209, 106, 0.45);
+}
+
+.priceCardFeatured {
+  background: linear-gradient(180deg, #1b2050 0%, #29245C 52%, #171B46 100%);
+  border: 1.5px solid rgba(255, 209, 106, 0.72);
+  box-shadow: 0 26px 56px rgba(11, 16, 38, 0.34), 0 0 0 1px rgba(255, 209, 106, 0.18);
+}
+
+/* Top Visual Showcase Stage */
+.cardVisualStage {
+  padding: 22px 24px 20px;
+  background: rgba(9, 13, 32, 0.44);
+  border-bottom: 1px solid rgba(255, 249, 240, 0.09);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bookPreviewFrame {
+  width: clamp(144px, 15.5vw, 176px);
+  aspect-ratio: 1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0b1026;
+  border: 1px solid rgba(255, 209, 106, 0.25);
+  box-shadow: 0 16px 32px rgba(4, 7, 20, 0.55);
+}
+
+.bookPreviewFrame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Card Body */
+.cardBody {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(22px, 2.8vw, 30px);
+}
+
+.cardKicker {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #FFD16A;
+  margin-bottom: 6px;
+}
+
+.cardTitle {
+  margin: 0 0 4px;
+  font-family: 'Lora Variable', Georgia, serif;
+  font-size: clamp(24px, 2.3vw, 29px);
+  font-weight: 600;
+  line-height: 1.24;
+  color: #FFF9F0;
+  text-wrap: balance;
+}
+
+.cardSubtitle {
+  margin: 0 0 18px;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 249, 240, 0.78);
+}
+
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.priceValue {
+  font-family: 'Lora Variable', Georgia, serif;
+  font-size: clamp(34px, 3.4vw, 42px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: #FFD16A;
+  font-variant-numeric: tabular-nums;
+}
+
+.priceUnit {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 249, 240, 0.76);
+}
+
+.priceEstimateNote {
+  margin: -6px 0 14px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: rgba(255, 209, 106, 0.88);
+  letter-spacing: 0.01em;
+}
+
+.cardDesc {
+  margin: 0 0 20px;
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: rgba(255, 249, 240, 0.88);
+}
+
+/* Divided Checkmark Feature List */
+.featureList {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+  border-top: 1px solid rgba(255, 249, 240, 0.11);
+}
+
+.featureItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 11px 0;
+  border-bottom: 1px solid rgba(255, 249, 240, 0.11);
+  font-size: 14px;
+  line-height: 1.58;
+  color: rgba(255, 249, 240, 0.94);
+}
+
+.checkIcon {
+  flex: none;
+  margin-top: 3px;
+  color: #FFD16A;
+}
+
+/* Bottom Footer Note + Dual Stacked Buttons */
+.cardFooter {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.cardFootnote {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.58;
+  color: rgba(255, 249, 240, 0.78);
+}
+
+.cardActions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pricingWrapper a.primaryCtaBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: #FFD16A;
+  color: #171B46;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+  box-shadow: 0 10px 24px rgba(255, 209, 106, 0.24);
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.pricingWrapper a.primaryCtaBtn:hover {
+  background: #ffde8f;
+  transform: translateY(-1px);
+}
+
+.pricingWrapper a.secondaryCtaBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 18px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 209, 106, 0.38);
+  background: rgba(255, 255, 255, 0.03);
+  color: #FFF9F0;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+.pricingWrapper a.secondaryCtaBtn:hover {
+  border-color: #FFD16A;
+  background: rgba(255, 209, 106, 0.1);
+  color: #FFD16A;
+}
+
+/* 2 Compact Horizontal Add-On Cards */
+.addonsGrid {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.2vw, 24px);
+}
+
+.addonCard {
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #171B46 0%, #231f52 100%);
+  border: 1px solid rgba(255, 209, 106, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  box-shadow: 0 14px 30px rgba(11, 16, 38, 0.16);
+}
+
+.addonCopy {
+  min-width: 0;
+  flex: 1;
+}
+
+.addonKicker {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #FFD16A;
+  margin-bottom: 4px;
+}
+
+.addonTitle {
+  margin: 0 0 6px;
+  font-family: 'Lora Variable', Georgia, serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.32;
+  color: #FFF9F0;
+}
+
+.addonDesc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: rgba(255, 249, 240, 0.84);
+}
+
+.addonPriceCol {
+  flex: none;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  padding-left: 14px;
+  border-left: 1px solid rgba(255, 249, 240, 0.12);
+}
+
+.addonPrice {
+  font-family: 'Lora Variable', Georgia, serif;
+  font-size: clamp(22px, 2vw, 26px);
+  font-weight: 600;
+  line-height: 1.1;
+  color: #FFD16A;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.addonPriceUnit {
+  font-size: 12.5px;
+  color: rgba(255, 249, 240, 0.74);
+  white-space: nowrap;
+}
+
+/* Transparent Commitment Line centered below Add-Ons */
+.transparencyNote {
+  margin: 20px auto 0;
+  max-width: none;
+  text-align: center;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #363e59;
+  font-weight: 500;
+}
+
+.transparencyLink {
+  color: #171B46;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.transparencyLink:hover {
+  color: #8A6120;
+}
+
+@media (max-width: 960px) {
+  .addonsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 840px) {
+  .cardsGrid {
+    grid-template-columns: 1fr;
+    max-width: 540px;
+    margin: 0 auto;
+    gap: 18px;
+  }
+  .cardVisualStage {
+    padding: 16px 20px 14px;
+  }
+  .bookPreviewFrame {
+    width: 126px;
+  }
+  .cardBody {
+    padding: 20px 18px 22px;
+  }
+  .featureItem {
+    padding: 9px 0;
+    font-size: 13.5px;
+  }
+  .addonsGrid {
+    max-width: 540px;
+    margin: 18px auto 0;
+  }
+  .transparencyNote {
+    max-width: 540px;
+  }
+}
+
+@media (max-width: 520px) {
+  .addonCard {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 18px;
+  }
+  .addonPriceCol {
+    width: 100%;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: flex-start;
+    gap: 8px;
+    padding-left: 0;
+    padding-top: 10px;
+    border-left: 0;
+    border-top: 1px solid rgba(255, 249, 240, 0.12);
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .priceCard,
+  .pricingWrapper a.primaryCtaBtn,
+  .pricingWrapper a.secondaryCtaBtn {
+    transition: none;
+  }
+  .priceCard:hover,
+  .pricingWrapper a.primaryCtaBtn:hover {
+    transform: none;
+  }
+}

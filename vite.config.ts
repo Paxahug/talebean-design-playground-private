@@ -11,13 +11,13 @@ export default defineConfig({
     },
   },
   server: {
-    port: 3180,
-    strictPort: true,
-    host: '127.0.0.1',
+    port: 3000,
+    host: '0.0.0.0',
+    allowedHosts: true,
   },
   preview: {
-    port: 3180,
-    strictPort: true,
-    host: '127.0.0.1',
+    port: 3000,
+    host: '0.0.0.0',
+    allowedHosts: true,
   },
 });

@@ -1,0 +1,476 @@
+.sectionCream {
+  padding: clamp(54px, 6.5vw, 84px) 0;
+  background: #fff9f0;
+  color: #171b46;
+}
+
+.wrap {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 44px);
+}
+
+/* ===== KHỐI 3 — ĐỌC CÙNG CON + TỪ TRANG GIẤY ĐẾN MÓN QUÀ ===== */
+.editorialStack {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(44px, 6vw, 72px);
+}
+
+.editorialRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  gap: clamp(26px, 4.5vw, 56px);
+  align-items: center;
+}
+
+.mediaFrame {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid #e7dbbf;
+  background: #141a3c;
+  box-shadow: 0 22px 46px rgba(23, 27, 70, 0.11);
+}
+
+.mediaImg {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  display: block;
+}
+
+.honestOverlayTag {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: rgba(11, 16, 38, 0.72);
+  color: rgba(255, 249, 240, 0.92);
+  font-size: 12px;
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+}
+
+.copyCol {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rowTitle {
+  margin: 0;
+  font-family: 'Lora Variable', Georgia, serif;
+  font-size: clamp(27px, 3.2vw, 38px);
+  font-weight: 600;
+  line-height: 1.2;
+  color: #171b46;
+}
+
+.rowLead {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.72;
+  color: #3d4561;
+  max-width: 50ch;
+}
+
+/* 3 gentle occasion chips */
+.occasionChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.occasionChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid #eadcc2;
+  background: #fdf6e8;
+  color: #171b46;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.occasionIcon {
+  color: #c28e27;
+  flex-shrink: 0;
+}
+
+/* Row 2: 3 interactive close-up tabs [Bìa sách] · [Trang ruột] · [Lời đề tặng] */
+.detailTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.sectionCream button.detailTab {
+  min-height: 38px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid #e2d4b8;
+  background: #fffdf8;
+  color: #3a425e;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.sectionCream button.detailTab:hover {
+  border-color: #171b46;
+  color: #171b46;
+}
+
+.sectionCream button.detailTabActive {
+  background: #ffd16a;
+  border-color: #ffd16a;
+  color: #171b46;
+  font-weight: 700;
+}
+
+.sectionCream button.detailTabActive:hover {
+  background: #f5c24f;
+  border-color: #f5c24f;
+  color: #171b46;
+}
+
+.closeupCard {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #e5d8bd;
+  background: #faf3e4;
+  aspect-ratio: 16 / 9;
+  box-shadow: 0 14px 32px rgba(23, 27, 70, 0.08);
+}
+
+.closeupImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.closeupCoverStage {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 45%, #232a63 0%, #0e1431 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.closeupCoverImg {
+  height: 100%;
+  width: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 209, 106, 0.45);
+  box-shadow: 0 16px 32px rgba(3, 6, 18, 0.52);
+}
+
+.dedicationOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 22% 16px 24%;
+  text-align: center;
+  pointer-events: none;
+}
+
+.dedicationLine {
+  margin: 0;
+  font-family: 'Lora Variable', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(18px, 2.2vw, 25px);
+  font-weight: 500;
+  line-height: 1.42;
+  color: #362e4b;
+}
+
+.dedicationHeart {
+  margin-top: 6px;
+  font-size: 20px;
+  color: #8f6338;
+}
+
+/* ===== KHỐI 4 — CÁCH TẠO SÁCH + CHỌN PHIÊN BẢN CHO CON ===== */
+.flourishHeading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.flourishHeading h2 {
+  margin: 0;
+  font-family: 'Lora Variable', Georgia, serif;
+  font-size: clamp(26px, 3.2vw, 38px);
+  font-weight: 600;
+  line-height: 1.2;
+  color: #171b46;
+}
+
+.flourishSpark {
+  color: #d4a13d;
+  flex-shrink: 0;
+}
+
+.centerSub {
+  margin: 10px auto 0;
+  text-align: center;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: #464e6a;
+  max-width: 58ch;
+}
+
+/* Horizontal 3-Step Bar connected by > */
+.stepsBar {
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr) 24px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+
+.stepCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px 18px;
+  border-radius: 16px;
+  background: #fffcf5;
+  border: 1px solid #e6d8be;
+  box-shadow: 0 8px 20px rgba(23, 27, 70, 0.04);
+  height: 100%;
+}
+
+.stepIcon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #fbf1dc;
+  color: #4d3c5c;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stepTextCol {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stepTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #171b46;
+  line-height: 1.3;
+}
+
+.stepDesc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.56;
+  color: #48506c;
+}
+
+.stepChevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #8f7e64;
+}
+
+/* Pricing Block — "Chọn phiên bản cho con" */
+.editionsBlock {
+  margin-top: clamp(56px, 7vw, 84px);
+}
+
+.editionsGrid {
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 920px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.editionCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 28px 26px;
+  border-radius: 20px;
+  background: #fffcf5;
+  border: 1px solid #e6d8be;
+  box-shadow: 0 12px 28px rgba(23, 27, 70, 0.05);
+}
+
+.editionCardFeatured {
+  background: linear-gradient(165deg, #fffdf9 0%, #fff7e2 100%);
+  border-color: rgba(201, 152, 54, 0.65);
+  box-shadow: 0 18px 38px rgba(23, 27, 70, 0.09);
+}
+
+.editionHead {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.editionIconBox {
+  width: 60px;
+  height: 60px;
+  border-radius: 14px;
+  background: #f9eed8;
+  border: 1px solid #ead8b3;
+  color: #3f2f4d;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.editionIconBoxFeatured {
+  background: #171b46;
+  border-color: #171b46;
+  color: #ffd16a;
+}
+
+.editionMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.editionSubtitle {
+  font-size: 13px;
+  font-weight: 700;
+  color: #825e18;
+}
+
+.editionTitle {
+  margin: 0;
+  font-family: 'Lora Variable', Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: #171b46;
+  line-height: 1.25;
+}
+
+.editionPrice {
+  margin: 6px 0 0;
+  font-family: 'Lora Variable', Georgia, serif;
+  font-size: 30px;
+  font-weight: 700;
+  color: #171b46;
+  line-height: 1.1;
+}
+
+.editionDesc {
+  margin: 14px 0 0;
+  font-size: 15px;
+  line-height: 1.66;
+  color: #3d4561;
+}
+
+.sectionCream button.editionBtn {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid #171b46;
+  background: #fffdf8;
+  color: #171b46;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+.sectionCream button.editionBtn:hover {
+  background: #171b46;
+  color: #fff9f0;
+  transform: translateY(-1px);
+}
+
+.sectionCream button.editionBtnGold {
+  border-color: #ffd16a;
+  background: #ffd16a;
+  color: #171b46;
+}
+
+.sectionCream button.editionBtnGold:hover {
+  border-color: #f5c24f;
+  background: #f5c24f;
+  color: #171b46;
+}
+
+.reassuranceLine {
+  margin: 22px auto 0;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: #4b5370;
+}
+
+@media (max-width: 900px) {
+  .editorialRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .stepsBar {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .stepChevron {
+    display: none;
+  }
+
+  .editionsGrid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 520px) {
+  .editionCard {
+    padding: 22px 18px;
+  }
+
+  .editionHead {
+    gap: 14px;
+  }
+
+  .editionIconBox {
+    width: 50px;
+    height: 50px;
+  }
+
+  .dedicationLine {
+    font-size: 17px;
+  }
+}

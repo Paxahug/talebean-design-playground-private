@@ -1,0 +1,70 @@
+{
+  "locale": "vi",
+  "entries": {
+    "video.nav.label": "Video kể chuyện",
+    "video.motion.on": "Hiệu ứng đang bật",
+    "video.motion.off": "Đã tắt hiệu ứng",
+    "video.preview.badge": "Bản xem trước minh họa",
+
+    "video.home.eyebrow": "TALEBEAN STORYMOTION",
+    "video.home.title": "Khi những trang sách bắt đầu chuyển động",
+    "video.home.body": "Từ những nét vẽ thân quen trong cuốn sách, TaleBean đưa con bước vào một thế giới diệu kỳ, nơi câu chuyện của con được kể bằng hình ảnh, âm thanh và những chuyển động đầy cảm xúc.",
+    "video.home.ctaPrimary": "Xem video mẫu",
+    "video.home.ctaSecondary": "Khám phá StoryMotion",
+    "video.home.bookCaption": "Chuyển cảnh từ trang sách in 20 × 20 cm sang khung hình điện ảnh StoryMotion",
+
+    "video.hero.eyebrow": "TaleBean StoryMotion",
+    "video.hero.title": "Bộ phim đầu tiên\nmà con là nhân vật chính",
+    "video.hero.description": "Hãy tưởng tượng ánh mắt của con khi nhìn thấy chính mình bước vào một chuyến phiêu lưu kỳ diệu, được gọi tên và trở thành người hùng trong câu chuyện của riêng mình.",
+    "video.hero.cta": "Xem một câu chuyện mẫu",
+    "video.hero.secondaryCta": "Khám phá cách tạo video",
+    "video.hero.sampleTitle": "Bé Mây và Đại Dương Kỳ Diệu",
+    "video.hero.sampleDuration": "02:15",
+    "video.hero.sampleMeta": "Độ tuổi 3–7 · Bản xem trước minh họa",
+
+    "video.pipeline.eyebrow": "Từ trang phác thảo đến khung hình sống động",
+    "video.pipeline.title": "Từ ảnh của bé đến bộ phim kể chuyện",
+    "video.pipeline.subtitle": "Mọi nhân vật trong bản trình diễn dưới đây đều là nhân vật minh họa hư cấu. TaleBean chú trọng giữ trọn đường nét quen thuộc của nhân vật qua từng phân cảnh — không yêu cầu tải ảnh khi xem thử và không cam kết tuyệt đối 100%.",
+    "video.pipeline.replay": "Xem lại trình diễn",
+    "video.pipeline.compare": "Kéo so sánh trước / sau",
+
+    "video.gallery.eyebrow": "Thư viện chủ đề",
+    "video.gallery.title": "Sáu thế giới kể chuyện dành cho bé",
+    "video.gallery.subtitle": "Mỗi câu chuyện đều bắt đầu từ tranh minh họa nguyên bản của TaleBean, kết hợp nhịp chuyển động nhẹ nhàng và lời kể ấm áp. Toàn bộ video bên dưới là bản xem trước minh họa tương tác.",
+    "video.gallery.watchBtn": "Xem bản xem trước",
+
+    "video.narration.eyebrow": "Giọng kể & lời nhắn gia đình",
+    "video.narration.title": "Và điều đặc biệt nhất...\ncó thể là giọng nói của ba mẹ",
+    "video.narration.description": "Một lời chúc, một lời yêu thương hay chính giọng ba mẹ kể chuyện sẽ biến bộ phim của con thành một kỷ niệm mà cả gia đình muốn lưu giữ.",
+    "video.narration.disclaimer": "Trải nghiệm mô phỏng trên trình duyệt — không tự động yêu cầu quyền micro, không thu âm thật và không gửi dữ liệu ra ngoài.",
+
+    "video.qr.eyebrow": "Kết nối sách in & màn hình gia đình",
+    "video.qr.title": "Mở một cuốn sách.\nKhám phá cả một thế giới.",
+    "video.qr.description": "Chỉ cần quét mã QR trong cuốn sách, cả gia đình có thể cùng nhau xem lại câu chuyện của con trên màn hình điện thoại hoặc TV.",
+    "video.qr.scanBtn": "Mô phỏng quét mã QR",
+    "video.qr.scanActive": "Đang phát khung cảnh đại dương trên điện thoại",
+    "video.qr.note": "Mã QR chỉ mang tính minh họa giao diện, không điều hướng đến dữ liệu cá nhân thật.",
+
+    "video.packages.eyebrow": "Phiên bản trải nghiệm dự kiến",
+    "video.packages.title": "Chọn phiên bản StoryMotion cho gia đình",
+    "video.packages.subtitle": "Các phiên bản dưới đây là cấu trúc sản phẩm thử nghiệm tách biệt hoàn toàn với bảng giá sách in hiện hành — chưa mở đặt mua hoặc thanh toán trực tuyến.",
+    "video.packages.prototypeNote": "Lưu ý: Mức giá hiển thị là giá ứng viên (prototype) phục vụ trải nghiệm sản phẩm StoryMotion, không thay đổi bảng giá sách chính thức của TaleBean.",
+
+    "video.occasions.eyebrow": "Dòng sản phẩm mở rộng tương lai",
+    "video.occasions.title": "Video cho những dịp đặc biệt của con",
+    "video.occasions.subtitle": "Những khoảnh khắc đáng nhớ trong năm được lưu giữ bằng nét vẽ thân thương và lời chúc của người thân.",
+
+    "video.library.eyebrow": "Thư viện riêng của gia đình",
+    "video.library.title": "Mọi định dạng của cuốn sách trong một không gian riêng tư",
+    "video.library.subtitle": "Minh họa góc lưu trữ dành riêng cho ba mẹ: mở đọc sách, nghe kể chuyện, xem phim hoặc xem trailer bất cứ lúc nào trên điện thoại hay TV.",
+
+    "video.faq.eyebrow": "Giải đáp về StoryMotion",
+    "video.faq.title": "Câu hỏi thường gặp về video kể chuyện",
+    "video.faq.subtitle": "Những thông tin minh bạch về cách TaleBean xây dựng StoryMotion. Các hạng mục đang hoàn thiện chính sách được ghi chú chờ xác nhận nội bộ.",
+
+    "video.closing.slogan": "Tuổi thơ con trong từng trang sách",
+    "video.closing.campaign": "Để con là nhân vật chính trong câu chuyện của mình.",
+    "video.closing.tagline": "Một câu chuyện kể về con",
+    "video.closing.cta": "Bắt đầu tạo sách cho bé"
+  }
+}

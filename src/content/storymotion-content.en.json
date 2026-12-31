@@ -1,0 +1,70 @@
+{
+  "locale": "en",
+  "entries": {
+    "video.nav.label": "Story Videos",
+    "video.motion.on": "Motion On",
+    "video.motion.off": "Motion Off",
+    "video.preview.badge": "Illustrated motion preview",
+
+    "video.home.eyebrow": "TALEBEAN STORYMOTION",
+    "video.home.title": "When storybook pages begin to move",
+    "video.home.body": "From the warm, familiar illustrations inside the book, TaleBean invites your child into a wondrous world where their story unfolds through gentle motion, voice, and emotion.",
+    "video.home.ctaPrimary": "Watch sample video",
+    "video.home.ctaSecondary": "Explore StoryMotion",
+    "video.home.bookCaption": "Seamless transition from a 20 × 20 cm printed spread into a StoryMotion frame",
+
+    "video.hero.eyebrow": "TaleBean StoryMotion",
+    "video.hero.title": "The very first film\nwhere your child is the hero",
+    "video.hero.description": "Imagine your child's eyes lighting up as they see themselves step into a magical adventure, hear their own name called, and become the hero of their very own story.",
+    "video.hero.cta": "Watch a sample story",
+    "video.hero.secondaryCta": "See how it works",
+    "video.hero.sampleTitle": "Little May and the Wondrous Ocean",
+    "video.hero.sampleDuration": "02:15",
+    "video.hero.sampleMeta": "Ages 3–7 · Illustrated motion preview",
+
+    "video.pipeline.eyebrow": "From character sketch to living frames",
+    "video.pipeline.title": "From your child's cues to a moving story",
+    "video.pipeline.subtitle": "All characters shown here are fictional storybook illustrations. TaleBean focuses on warm visual consistency across scenes without uploading real child photos or claiming 100% likeness.",
+    "video.pipeline.replay": "Replay sequence",
+    "video.pipeline.compare": "Drag to compare before / after",
+
+    "video.gallery.eyebrow": "Story worlds",
+    "video.gallery.title": "Six story worlds crafted for motion",
+    "video.gallery.subtitle": "Every film starts from original TaleBean artwork, paired with gentle camera movement and warm narration. All previews below are original interactive motion previews.",
+    "video.gallery.watchBtn": "Play preview",
+
+    "video.narration.eyebrow": "Family voice & keepsake messages",
+    "video.narration.title": "And the most magical part...\nit can be your own voice",
+    "video.narration.description": "A heartfelt birthday wish, a whispered bedtime note, or mom and dad reading the story aloud turns your child's film into a family heirloom.",
+    "video.narration.disclaimer": "Interactive browser simulation only — never requests microphone access, never records audio, and never transmits data.",
+
+    "video.qr.eyebrow": "From printed pages to the living room screen",
+    "video.qr.title": "Open a book.\nDiscover a whole world.",
+    "video.qr.description": "Simply scan the QR code inside the printed book so the whole family can watch your child's story together on a phone or TV.",
+    "video.qr.scanBtn": "Simulate QR scan",
+    "video.qr.scanActive": "Playing the matching ocean scene on mobile",
+    "video.qr.note": "Illustrative QR code for preview only — does not link to any personal data.",
+
+    "video.packages.eyebrow": "Candidate editions",
+    "video.packages.title": "Choose a StoryMotion edition for your family",
+    "video.packages.subtitle": "These editions represent prototype candidate options kept strictly separate from TaleBean's canonical book pricing — checkout and payments are not enabled.",
+    "video.packages.prototypeNote": "Note: Displayed figures are prototype candidate add-on prices for StoryMotion exploration and do not modify canonical TaleBean book pricing.",
+
+    "video.occasions.eyebrow": "Upcoming seasonal collection",
+    "video.occasions.title": "Videos for life's cherished milestones",
+    "video.occasions.subtitle": "Heartfelt keepsakes shaped around birthdays, invitations, family blessings, and bilingual bedtime moments.",
+
+    "video.library.eyebrow": "Private Family Library",
+    "video.library.title": "Every format of your child's story in one quiet keepsake shelf",
+    "video.library.subtitle": "A preview of your family's private library: read the pages, listen to narration, watch the full film or trailer anytime on phone or TV.",
+
+    "video.faq.eyebrow": "StoryMotion FAQ",
+    "video.faq.title": "Frequently asked questions",
+    "video.faq.subtitle": "Clear, transparent answers about how StoryMotion works. Items pending final operating policy are explicitly marked for internal confirmation.",
+
+    "video.closing.slogan": "Your child's childhood in every page",
+    "video.closing.campaign": "Let your child be the hero of their own story.",
+    "video.closing.tagline": "A story told about your child",
+    "video.closing.cta": "Start creating a book"
+  }
+}

@@ -1,7 +1,79 @@
 import { fantasyWorld, type fantasyWorlds } from '@/lib/hybrid-catalog';
+import { useLanguage } from '@/i18n/LanguageContext';
+import { getWorldText } from '@/i18n/catalogTranslations';
 import s from './hybrid.module.css';
-export function PhysicalBook({ worldId, name, title, sample = false }: { worldId: typeof fantasyWorlds[number]['id']; name?: string; title?: string; sample?: boolean }) {
+
+export function PhysicalBook({
+  worldId,
+  name,
+  title,
+  customIdea,
+  sample = false,
+}: {
+  worldId: (typeof fantasyWorlds)[number]['id'];
+  name?: string;
+  title?: string;
+  customIdea?: string;
+  sample?: boolean;
+}) {
+  const { lang, t } = useLanguage();
   const world = fantasyWorld(worldId)!;
+  const worldText = getWorldText(world, lang);
   const file = `${sample ? 'tina-' : ''}${world.asset}`;
-  return <figure className={s.physicalBook} data-book-kind={sample ? 'TINA_SAMPLE' : 'TEXT_FREE_PREVIEW'}><div className={s.spine}>{sample ? 'Tina · TaleBean' : `${name || 'Bé yêu'} · TaleBean`}</div><div className={s.pageBlock} /><div className={s.front}><img src={`/assets/hybrid-covers/${file}-800.webp`} srcSet={`/assets/hybrid-covers/${file}-480.webp 480w, /assets/hybrid-covers/${file}-800.webp 800w`} sizes="(max-width:650px) 260px, 340px" alt={sample ? `Sách mẫu ${world.title}` : `Tranh bìa định hướng ${world.label}, không có chữ in sẵn`} />{!sample && <div className={s.coverTitle}><small>TALEBEAN · CÂU CHUYỆN CỦA</small><strong>{name || 'Bé yêu'}</strong><span>{title || `Một chuyến đi giữa ${world.label.toLocaleLowerCase('vi')}`}</span></div>}</div></figure>;
+  const isCustom = !sample && Boolean(customIdea && customIdea.trim());
+  const displayName = name?.trim() || t('Bé yêu', 'Your Child');
+  const subtitleText = isCustom
+    ? customIdea!.trim()
+    : title || worldText.coverSubtitle;
+
+  return (
+    <figure
+      className={s.physicalBook}
+      data-book-kind={
+        sample ? 'TINA_SAMPLE' : isCustom ? 'CUSTOM_WORLD_PREVIEW' : 'TEXT_FREE_PREVIEW'
+      }
+    >
+      <div className={s.spine}>
+        {sample ? 'Tina · TaleBean' : `${displayName} · TaleBean`}
+      </div>
+      <div className={s.pageBlock} />
+      <div className={s.front}>
+        {isCustom ? (
+          <img
+            src="/hero-dobi-universe.webp"
+            alt={t(
+              `Bìa sách tưởng tượng riêng của ${displayName}`,
+              `Custom imagination book cover for ${displayName}`
+            )}
+            style={{ objectPosition: '76% 42%' }}
+          />
+        ) : (
+          <img
+            src={`/assets/hybrid-covers/${file}-800.webp`}
+            srcSet={`/assets/hybrid-covers/${file}-480.webp 480w, /assets/hybrid-covers/${file}-800.webp 800w`}
+            sizes="(max-width:650px) 260px, 340px"
+            alt={
+              sample
+                ? t(`Sách mẫu ${worldText.title}`, `Sample book ${worldText.title}`)
+                : t(
+                    `Tranh bìa định hướng ${worldText.label}`,
+                    `Directional cover illustration for ${worldText.label}`
+                  )
+            }
+          />
+        )}
+        {!sample && (
+          <div className={s.coverTitle}>
+            <small>
+              {isCustom
+                ? t('✨ THẾ GIỚI RIÊNG CỦA BÉ', "✨ YOUR CHILD'S OWN WORLD")
+                : t('TALEBEAN · CÂU CHUYỆN CỦA', 'TALEBEAN · STORY OF')}
+            </small>
+            <strong>{displayName}</strong>
+            <span>{subtitleText}</span>
+          </div>
+        )}
+      </div>
+    </figure>
+  );
 }

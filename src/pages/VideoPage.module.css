@@ -1,0 +1,848 @@
+.page {
+  background: #fff9f0;
+  color: #171b46;
+  overflow-x: clip;
+}
+
+.wrap {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 44px);
+}
+
+/* ===== KHỐI 1 — HERO + SINGLE SAMPLE PLAYER ===== */
+.heroBand {
+  position: relative;
+  padding: clamp(52px, 6.5vw, 84px) 0 clamp(58px, 7vw, 88px);
+  background:
+    radial-gradient(ellipse 72% 48% at 50% 0%, rgba(255, 209, 106, 0.14), transparent 65%),
+    radial-gradient(circle at 14% 28%, rgba(244, 211, 138, 0.08), transparent 28%),
+    radial-gradient(circle at 88% 22%, rgba(244, 211, 138, 0.08), transparent 26%),
+    linear-gradient(180deg, #0b1026 0%, #171b46 100%);
+  color: #fff9f0;
+  border-bottom: 1px solid rgba(244, 211, 138, 0.18);
+}
+
+.heroHeader {
+  max-width: 780px;
+  margin: 0 auto clamp(32px, 4vw, 44px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.heroLabel {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #ffd16a;
+  letter-spacing: 0.01em;
+}
+
+.heroTitle {
+  margin: 0;
+  font-family: 'Lora Variable', Georgia, serif;
+  font-size: clamp(32px, 4.3vw, 52px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: #fff9f0;
+  text-wrap: balance;
+}
+
+.heroLead {
+  margin: 0;
+  max-width: 62ch;
+  font-size: clamp(15.5px, 1.45vw, 17.5px);
+  line-height: 1.72;
+  color: rgba(255, 249, 240, 0.88);
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.goldBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 10px;
+  border: 1px solid #ffd16a;
+  background: #ffd16a;
+  color: #171b46;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.goldBtn:hover {
+  background: #f5c24f;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(255, 209, 106, 0.25);
+}
+
+.lightOutlineBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 249, 240, 0.44);
+  background: rgba(255, 249, 240, 0.06);
+  color: #fff9f0;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+
+.lightOutlineBtn:hover {
+  background: rgba(255, 249, 240, 0.14);
+  border-color: rgba(255, 249, 240, 0.78);
+}
+
+.priceAnchorLine {
+  margin: 2px 0 0;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: rgba(255, 249, 240, 0.8);
+}
+
+.playerWrap {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Exactly 4 even sample selector cards beneath the single player */
+.sampleGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sampleCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 249, 240, 0.16);
+  background: rgba(255, 249, 240, 0.05);
+  color: #fff9f0;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+
+.sampleCard:hover {
+  border-color: rgba(255, 209, 106, 0.56);
+  background: rgba(255, 249, 240, 0.1);
+  transform: translateY(-2px);
+}
+
+.sampleCardActive {
+  border-color: #ffd16a;
+  background: rgba(255, 209, 106, 0.14);
+  box-shadow: 0 0 0 1px rgba(255, 209, 106, 0.32);
+}
+
+.sampleThumbWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 9px;
+  overflow: hidden;
+  background: #0d1330;
+}
+
+.sampleThumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sampleCardMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 0 2px 2px;
+}
+
+.sampleTheme {
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffd16a;
+}
+
+.sampleTitle {
+  margin: 0;
+  font-family: 'Lora Variable', Georgia, serif;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.32;
+  color: #fff9f0;
+}
+
+/* ===== SHARED LIGHT EDITORIAL TYPOGRAPHY ===== */
+.creamBand {
+  padding: clamp(58px, 7vw, 92px) 0;
+  background: #fff9f0;
+  color: #171b46;
+}
+
+.warmBand {
+  padding: clamp(58px, 7vw, 92px) 0;
+  background: #faf3e5;
+  color: #171b46;
+  border-top: 1px solid #e9dfcb;
+  border-bottom: 1px solid #e9dfcb;
+}
+
+.eyebrowLight {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #825e18;
+}
+
+.headingLight {
+  margin: 0;
+  font-family: 'Lora Variable', Georgia, serif;
+  font-size: clamp(26px, 3.2vw, 38px);
+  font-weight: 600;
+  line-height: 1.22;
+  color: #171b46;
+  text-wrap: balance;
+}
+
+.leadLight {
+  margin: 12px 0 0;
+  font-size: 16px;
+  line-height: 1.72;
+  color: #3e4663;
+  max-width: 60ch;
+}
+
+/* ===== KHỐI 2 — MỞ SÁCH -> QUÉT MÃ QR -> XEM CÙNG CẢ NHÀ ===== */
+.qrGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(28px, 5vw, 60px);
+  align-items: center;
+}
+
+.qrPhotoFrame {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid #e4d8c1;
+  box-shadow: 0 22px 48px rgba(23, 27, 70, 0.12);
+  background: #141a3c;
+}
+
+.qrPhotoImg {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.qrCopyCol {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.stepList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.stepItem {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 14px;
+  align-items: baseline;
+  padding: 18px 0;
+  border-top: 1px solid rgba(23, 27, 70, 0.13);
+}
+
+.stepItem:last-child {
+  border-bottom: 1px solid rgba(23, 27, 70, 0.13);
+}
+
+.stepNum {
+  font-family: 'Lora Variable', Georgia, serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #8b6518;
+  font-variant-numeric: tabular-nums;
+}
+
+.stepText {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 500;
+  line-height: 1.62;
+  color: #171b46;
+}
+
+.privacyNote {
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #3f4866;
+}
+
+.privacyIcon {
+  color: #825e18;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* ===== KHỐI 3 — GIỌNG KỂ CỦA BA MẸ ===== */
+.sectionCenterHead {
+  max-width: 720px;
+  margin: 0 auto clamp(32px, 4.2vw, 44px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.voiceGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.voiceCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 24px;
+  border-radius: 18px;
+  background: #fffdf9;
+  border: 1px solid #e6dcc8;
+  box-shadow: 0 10px 28px rgba(23, 27, 70, 0.05);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.voiceCardPlaying {
+  border-color: #171b46;
+  box-shadow: 0 16px 34px rgba(23, 27, 70, 0.11);
+}
+
+.voiceCardTop {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.voiceIndex {
+  font-size: 13px;
+  font-weight: 700;
+  color: #825e18;
+}
+
+.voiceTitle {
+  margin: 0;
+  font-family: 'Lora Variable', Georgia, serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.32;
+  color: #171b46;
+}
+
+.voiceDesc {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: #3d4561;
+}
+
+.voiceQuote {
+  margin: 4px 0 0;
+  padding-left: 12px;
+  border-left: 2px solid #e4c06c;
+  font-family: 'Lora Variable', Georgia, serif;
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.6;
+  color: #2f3756;
+}
+
+.voiceFooter {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 8px;
+}
+
+.voiceProgressTrack {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: #ebe2d0;
+  overflow: hidden;
+}
+
+.voiceProgressFill {
+  height: 100%;
+  border-radius: 999px;
+  background: #171b46;
+  transition: width 180ms linear;
+}
+
+.listenBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid #171b46;
+  background: transparent;
+  color: #171b46;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.listenBtn:hover {
+  background: #171b46;
+  color: #fff9f0;
+}
+
+.listenBtnActive {
+  background: #171b46;
+  color: #ffd16a;
+}
+
+/* ===== KHỐI 4 — NHÂN VẬT NHẤT QUÁN TỪ CUỐN SÁCH ===== */
+.consistencyStage {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) auto minmax(0, 1.12fr);
+  gap: clamp(18px, 2.8vw, 30px);
+  align-items: center;
+  margin-top: clamp(28px, 4vw, 40px);
+}
+
+.consistencyPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.consistencyFrameBook {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #e4d8c1;
+  background: #faf5e8;
+  box-shadow: 0 16px 36px rgba(23, 27, 70, 0.08);
+  aspect-ratio: 4 / 3;
+}
+
+.consistencyFrameBook img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #f8f2e4;
+  display: block;
+}
+
+.consistencyFrameVideo {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(182, 132, 34, 0.42);
+  background: #0b1026;
+  box-shadow: 0 22px 46px rgba(23, 27, 70, 0.16);
+  aspect-ratio: 16 / 10;
+}
+
+.consistencyVideoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.consistencyVideoMotion {
+  animation: gentleDrift 14s ease-in-out infinite alternate;
+}
+
+@keyframes gentleDrift {
+  from {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.06) translate3d(0, -1.2%, 0);
+  }
+}
+
+.consistencyStepCaption {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #171b46;
+}
+
+.consistencyArrow {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: #ffd16a;
+  color: #171b46;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+  flex-shrink: 0;
+  box-shadow: 0 8px 20px rgba(23, 27, 70, 0.12);
+}
+
+.sampleFootnote {
+  margin: 22px auto 0;
+  text-align: center;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #555e7a;
+  max-width: 66ch;
+}
+
+/* ===== KHỐI 5 — SO SÁNH 3 GÓI STORYMOTION ===== */
+.packagesBand {
+  padding: clamp(62px, 7.5vw, 96px) 0;
+  background:
+    radial-gradient(ellipse 68% 55% at 50% 0%, rgba(255, 209, 106, 0.12), transparent 65%),
+    linear-gradient(180deg, #0b1026 0%, #171b46 100%);
+  color: #fff9f0;
+  scroll-margin-top: 76px;
+}
+
+.eyebrowDark {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffd16a;
+}
+
+.headingDark {
+  margin: 0;
+  font-family: 'Lora Variable', Georgia, serif;
+  font-size: clamp(26px, 3.2vw, 38px);
+  font-weight: 600;
+  line-height: 1.22;
+  color: #fff9f0;
+  text-wrap: balance;
+}
+
+.leadDark {
+  margin: 12px 0 0;
+  font-size: 16px;
+  line-height: 1.72;
+  color: rgba(255, 249, 240, 0.86);
+  max-width: 62ch;
+}
+
+.packagesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+.packageCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px 24px;
+  border-radius: 20px;
+  background: rgba(255, 249, 240, 0.05);
+  border: 1px solid rgba(255, 249, 240, 0.18);
+  color: #fff9f0;
+}
+
+.packageCardFeatured {
+  background: rgba(255, 209, 106, 0.09);
+  border-color: rgba(255, 209, 106, 0.68);
+  box-shadow: 0 24px 48px rgba(4, 7, 20, 0.36);
+}
+
+.packageTop {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.packageName {
+  margin: 0;
+  font-family: 'Lora Variable', Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.28;
+  color: #fff9f0;
+}
+
+.packagePriceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.packagePrice {
+  font-family: 'Lora Variable', Georgia, serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: #ffd16a;
+  line-height: 1.1;
+}
+
+.packageUnit {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 249, 240, 0.8);
+}
+
+.packageFeatures {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 18px 0 0;
+  border-top: 1px solid rgba(255, 249, 240, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.packageFeatures li {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: rgba(255, 249, 240, 0.92);
+}
+
+.checkIcon {
+  color: #ffd16a;
+  margin-top: 3px;
+}
+
+.packageBtn {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 249, 240, 0.42);
+  background: rgba(255, 249, 240, 0.08);
+  color: #fff9f0;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.packageBtn:hover {
+  background: rgba(255, 249, 240, 0.18);
+  border-color: rgba(255, 249, 240, 0.78);
+  transform: translateY(-1px);
+}
+
+.packageBtnFeatured {
+  background: #ffd16a;
+  border-color: #ffd16a;
+  color: #171b46;
+}
+
+.packageBtnFeatured:hover {
+  background: #f5c24f;
+  border-color: #f5c24f;
+  color: #171b46;
+}
+
+/* ===== KHỐI 6 — FAQ + CLOSING CTA ===== */
+.faqList {
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid #e2d6c0;
+}
+
+.faqItem {
+  border-bottom: 1px solid #e2d6c0;
+}
+
+.faqTrigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 0;
+  border: none;
+  background: transparent;
+  color: #171b46;
+  text-align: left;
+  font-family: 'Lora Variable', Georgia, serif;
+  font-size: clamp(17px, 1.8vw, 19.5px);
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.faqTrigger:hover {
+  color: #2c3582;
+}
+
+.faqIcon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid #cfc2aa;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: #171b46;
+}
+
+.faqAnswer {
+  padding: 0 0 22px;
+  font-size: 15.5px;
+  line-height: 1.74;
+  color: #3d4561;
+  max-width: 72ch;
+}
+
+.closingBand {
+  padding: clamp(60px, 7vw, 94px) 0;
+  background:
+    radial-gradient(ellipse 68% 72% at 50% 0%, rgba(255, 209, 106, 0.14), transparent 65%),
+    linear-gradient(180deg, #171b46 0%, #0b1026 100%);
+  color: #fff9f0;
+  text-align: center;
+}
+
+.closingInner {
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.closingSlogan {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #ffd16a;
+}
+
+.closingHeadline {
+  margin: 0;
+  font-family: 'Lora Variable', Georgia, serif;
+  font-size: clamp(27px, 3.6vw, 42px);
+  font-weight: 600;
+  line-height: 1.2;
+  color: #fff9f0;
+  text-wrap: balance;
+}
+
+.closingTagline {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: rgba(255, 249, 240, 0.78);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 980px) {
+  .voiceGrid,
+  .packagesGrid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 580px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .qrGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .consistencyStage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    max-width: 620px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .consistencyArrow {
+    margin: 0 auto;
+    transform: rotate(90deg);
+  }
+}
+
+@media (max-width: 820px) {
+  .sampleGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+@media (max-width: 560px) {
+  .heroActions {
+    flex-direction: column;
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .sampleCard {
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .sampleTitle {
+    font-size: 13.5px;
+  }
+
+  .packageCard {
+    padding: 22px 18px;
+  }
+}

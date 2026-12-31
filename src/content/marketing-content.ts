@@ -1,4 +1,6 @@
-import rawContent from './marketing-content.vi.json';
+import rawContentVi from './marketing-content.vi.json';
+import rawContentEn from './marketing-content.en.json';
+import type { AppLanguage } from '@/i18n/LanguageContext';
 
 export type FaqItem = {
   id: string;
@@ -6,18 +8,23 @@ export type FaqItem = {
   answer: string;
 };
 
-export type MarketingContentSchema = typeof rawContent;
+export type MarketingContentSchema = typeof rawContentVi;
 export type MarketingContentEntries = MarketingContentSchema['entries'];
 export type MarketingContentId = keyof MarketingContentEntries;
 
-export const marketingContent: MarketingContentSchema = rawContent;
+export const marketingContent: MarketingContentSchema = rawContentVi;
+export const marketingContentByLang: Record<AppLanguage, MarketingContentSchema> = {
+  vi: rawContentVi,
+  en: rawContentEn,
+};
 
 export function getCopy<K extends Exclude<MarketingContentId, 'home.faq.items'>>(
-  id: K
+  id: K,
+  lang: AppLanguage = 'vi'
 ): string {
-  return marketingContent.entries[id];
+  return marketingContentByLang[lang].entries[id];
 }
 
-export function getFaqItems(): FaqItem[] {
-  return marketingContent.entries['home.faq.items'];
+export function getFaqItems(lang: AppLanguage = 'vi'): FaqItem[] {
+  return marketingContentByLang[lang].entries['home.faq.items'];
 }
